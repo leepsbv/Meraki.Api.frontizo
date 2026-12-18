@@ -1,5 +1,8 @@
 ﻿namespace Meraki.Api.Interfaces.General.Networks;
 
+/// <summary>
+/// I Networks Clients
+/// </summary>
 public interface INetworksClients
 {
 	/// <summary>
@@ -23,16 +26,17 @@ public interface INetworksClients
 	/// <param name="vlan">Filters clients based on the full match for the VLAN field.</param>
 	/// <param name="namedVlan">Filters clients based on the partial or full match for the named VLAN field.</param>
 	/// <param name="recentDeviceConnections">Filters clients based on recent connection type. Can be one of 'Wired' or 'Wireless'.</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("getNetworkClients")]
 	[Get("/networks/{networkId}/clients")]
 	[QueryUriFormat(UriFormat.Unescaped)]
 	Task<List<Client>> GetNetworkClientsAsync(
 		string networkId,
-		string t0 = null!,
+		string? t0 = null,
 		double? timespan = null,
 		int? perPage = 1000,
-		string startingAfter = null!,
-		string endingBefore = null!,
+		string? startingAfter = null,
+		string? endingBefore = null,
 		string? statuses = null,
 		string? ip = null,
 		string? ip6 = null,
@@ -51,7 +55,7 @@ public interface INetworksClients
 	[QueryUriFormat(UriFormat.Unescaped)]
 	internal Task<ApiResponse<List<Client>>> GetNetworkClientsApiResponseAsync(
 		string networkId,
-		string t0 = null!,
+		string? t0 = null,
 		double? timespan = null,
 		int? perPage = null,
 		string? startingAfter = null,
@@ -73,6 +77,7 @@ public interface INetworksClients
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
 	/// <param name="clientId">The client id</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("getNetworkClient")]
 	[Get("/networks/{networkId}/clients/{clientId}")]
 	[QueryUriFormat(UriFormat.Unescaped)]
@@ -87,6 +92,7 @@ public interface INetworksClients
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
 	/// <param name="clientProvisionRequest">Body for provisioning a client</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("provisionNetworkClients")]
 	[Post("/networks/{networkId}/clients/provision")]
 	Task<ClientProvisionRequest> ProvisionNetworkClientsAsync(

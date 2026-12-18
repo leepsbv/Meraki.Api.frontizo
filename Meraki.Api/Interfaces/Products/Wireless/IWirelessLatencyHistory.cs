@@ -1,5 +1,8 @@
 ﻿namespace Meraki.Api.Interfaces.Products.Wireless;
 
+/// <summary>
+/// I Wireless Latency History
+/// </summary>
 public interface IWirelessLatencyHistory
 {
 	/// <summary>
@@ -18,11 +21,12 @@ public interface IWirelessLatencyHistory
 	/// <param name="band">Filter results by band (either '2.4' or '5').</param>
 	/// <param name="ssid">Filter results by SSID number.</param>
 	/// <param name="accessCategory">Filter by access category.</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/networks/{networkId}/wireless/latencyHistory")]
 	Task<List<LatencyHistory>> GetNetworkWirelessLatencyHistoryAsync(
 		string networkId,
-		string t0 = null!,
-		string t1 = null!,
+		string? t0 = null,
+		string? t1 = null,
 		double? timespan = null,
 		int? resolution = null,
 		bool? autoResolution = null,

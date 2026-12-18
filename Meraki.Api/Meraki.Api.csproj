@@ -1,30 +1,42 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>netstandard2.0</TargetFramework>
+		<TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+		<!-- RF006: Refit 15 reports that a few methods take request features its source generator
+		     cannot build without reflection, so they fall back to the reflection request builder.
+		     That is the supported path here: MerakiClient creates every client with
+		     RestService.For<T>(), which the diagnostic explicitly permits, and this library is not
+		     trimmed or AOT-published. Revisit if it ever moves to AddRefitGeneratedClient. -->
+		<NoWarn>$(NoWarn);RF006</NoWarn>
+		<!-- CS0618: Refit 15 generates interface stubs that reference [Obsolete] members of this
+		     API - ProductType.Environmental and ProductType.VmConcentrator, which Meraki retired
+		     but which remain part of the published surface. The generated code is not ours to
+		     change. Kept as a warning rather than suppressed, so obsolete usage stays visible;
+		     it simply no longer fails the build. -->
+		<WarningsNotAsErrors>$(WarningsNotAsErrors);CS0618</WarningsNotAsErrors>
 		<LangVersion>latest</LangVersion>
 		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Copyright>Leeps B.V. 2023-2025</Copyright>
-		<PackageId>Meraki.Api.frontizo</PackageId>
-		<PackageProjectUrl>https://github.com/leepsbv/Meraki.Api.frontizo</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/leepsbv/Meraki.Api.frontizo</RepositoryUrl>
 		<AnalysisLevel>latest-recommended</AnalysisLevel>
 		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+		<PackageProjectUrl>https://github.com/leepsbv/Meraki.Api.frontizo</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/leepsbv/Meraki.Api.frontizo</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
+		<PackageTags>Meraki API</PackageTags>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<Description>Meraki API with frontizo productType</Description>
+		<PackageId>Meraki.Api.frontizo</PackageId>
+		<Company>Leeps B.V.</Company>
+		<Authors>Leeps B.V., Panoramic Data Limited</Authors>
+		<Description>Leeps fork of the Meraki API client with Frontizo support</Description>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<Authors>Tim Verheul</Authors>
-		<Company>Leeps B.V.</Company>
 		<NeutralLanguage>en</NeutralLanguage>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
+
+		<PackageReleaseNotes>Changelog can be found at https://github.com/leepsbv/Meraki.Api.frontizo/blob/main/CHANGELOG.md</PackageReleaseNotes>
 
 	</PropertyGroup>
 
@@ -33,19 +45,34 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="AsyncFixer" Version="1.6.0">
+		<PackageReference Include="AsyncFixer">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="HtmlAgilityPack" Version="1.12.1" />
-		<PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.5" />
-		<PackageReference Include="Nerdbank.GitVersioning" Version="3.7.115">
+		<PackageReference Include="HtmlAgilityPack" />
+		<PackageReference Include="Microsoft.Extensions.Logging" />
+		<PackageReference Include="Nerdbank.GitVersioning">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-		<PackageReference Include="refit" Version="8.0.0" />
-		<PackageReference Include="Refit.Newtonsoft.Json" Version="8.0.0" />
+		<PackageReference Include="Newtonsoft.Json" />
+		<PackageReference Include="Refit" />
+		<PackageReference Include="Refit.Newtonsoft.Json" />
+	</ItemGroup>
+
+	<!--
+		MCP client support requires the ModelContextProtocol SDK, which in turn requires net8.0 or later.
+		The Mcp folder is therefore compiled only for net10.0, leaving the netstandard2.0 public surface
+		and dependency graph completely untouched. See https://github.com/panoramicdata/Meraki.Api/issues/365
+	-->
+	<ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+		<!-- Refit 11 pulls in System.Text.Json 10.0.9. Require the security fixes in 10.0.16. -->
+		<PackageReference Include="System.Text.Json" />
+		<Compile Remove="Mcp\**\*.cs" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(TargetFramework)' != 'netstandard2.0'">
+		<PackageReference Include="ModelContextProtocol.Core" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -69,6 +96,7 @@
 
 	<ItemGroup>
 		<InternalsVisibleTo Include="Meraki.Api.NewTest" />
+		<InternalsVisibleTo Include="Meraki.Api.Test" />
 	</ItemGroup>
 
 </Project>

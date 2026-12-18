@@ -63,6 +63,27 @@ public class Neighbor
 	public int? EbgpMultihop { get; set; }
 
 	/// <summary>
+	/// Multi-exit Discriminator (MED) metric associated with routes received from the neighbor
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "multiExitDiscriminator")]
+	public int? MultiExitDiscriminator { get; set; }
+
+	/// <summary>
+	/// Values to prepend to the AS_PATH BGP Attribute associated with routes received from the neighbor
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "pathPrepend")]
+	public List<int>? PathPrepend { get; set; }
+
+	/// <summary>
+	/// Local weight for routes received from the neighbor
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "weight")]
+	public int? Weight { get; set; }
+
+	/// <summary>
 	/// Information regarding IPv6 address of the neighbor, Required if ip is not present.
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadUpdate)]
@@ -74,7 +95,7 @@ public class Neighbor
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "ttlSecurity")]
-	public NeighborTtlSecurity? ttlSecurity { get; set; }
+	public NeighborTtlSecurity? TtlSecurity { get; set; }
 
 	/// <summary>
 	/// Authentication settings between BGP peers.
@@ -82,4 +103,18 @@ public class Neighbor
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "authentication")]
 	public NeighborAuthentication? Authenticaton { get; set; }
+
+	/// <summary>
+	/// The inbound filter for routes from this neighbor
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "filterIn")]
+	public string? FilterIn { get; set; }
+
+	/// <summary>
+	/// The BGP community to set on routes advertised to this neighbor
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "communityOut")]
+	public string? CommunityOut { get; set; }
 }

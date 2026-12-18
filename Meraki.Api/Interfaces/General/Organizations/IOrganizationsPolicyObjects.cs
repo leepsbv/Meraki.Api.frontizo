@@ -1,5 +1,8 @@
-﻿namespace Meraki.Api.Interfaces.General.Organizations;
+namespace Meraki.Api.Interfaces.General.Organizations;
 
+/// <summary>
+/// I Organizations Policy Objects
+/// </summary>
 public interface IOrganizationsPolicyObjects
 {
 	/// <summary>
@@ -79,6 +82,7 @@ public interface IOrganizationsPolicyObjects
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="organizationId">The organization id</param>
 	/// <param name="policyObjectId">The policy object id</param>
+	/// <param name="cancellationToken"></param>
 	[Delete("/organizations/{organizationId}/policyObjects/{policyObjectId}")]
 	Task DeleteOrganizationPolicyObjectAsync(
 		string organizationId,

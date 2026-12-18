@@ -1,5 +1,8 @@
-﻿namespace Meraki.Api.Interfaces.Products.Appliance;
+namespace Meraki.Api.Interfaces.Products.Appliance;
 
+/// <summary>
+/// I Appliance Firewall L3Firewall Rules
+/// </summary>
 public interface IApplianceFirewallL3FirewallRules
 {
 	/// <summary>
@@ -7,6 +10,7 @@ public interface IApplianceFirewallL3FirewallRules
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/networks/{networkId}/appliance/firewall/l3FirewallRules")]
 	Task<Layer3FirewallRules> GetNetworkApplianceFirewallL3FirewallRulesAsync(
 		string networkId,
@@ -19,6 +23,7 @@ public interface IApplianceFirewallL3FirewallRules
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
 	/// <param name="updateNetworkL3FirewallRules">Body for updating L3 firewall rules</param>
+	/// <param name="cancellationToken"></param>
 	[Put("/networks/{networkId}/appliance/firewall/l3FirewallRules")]
 	Task<Layer3FirewallRules> UpdateNetworkApplianceFirewallL3FirewallRulesAsync(
 		string networkId,

@@ -1,25 +1,44 @@
-﻿using Divergic.Logging.Xunit;
-using Meraki.Api.Exceptions;
+﻿using Meraki.Api.Exceptions;
 using Meraki.Api.Test.Config;
+using Meraki.Api.Test.Logging;
+using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 
 namespace Meraki.Api.Test;
 
-public abstract class MerakiClientTest(ITestOutputHelper _iTestOutputHelper) : IDisposable
+public abstract class MerakiClientTest(ITestOutputHelper testOutputHelper) : IAsyncLifetime
 {
+	protected ITestOutputHelper TestOutputHelper { get; } = testOutputHelper;
+
 	protected DateTimeOffset UtcNow { get; } = DateTimeOffset.UtcNow;
 
 	protected DateTimeOffset Utc10DaysAgo => UtcNow - TimeSpan.FromDays(10);
 
 	private MerakiClient? _merakiClient;
 
-	private bool _disposedValue;
+	private ILogger? _logger;
 
-	private readonly ICacheLogger _logger = _iTestOutputHelper.BuildLogger();
+	internal TestConfig Configuration { get; private set; } = null!;
 
-	internal TestConfig Configuration { get; } = LoadConfig();
+	protected static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-	private static TestConfig LoadConfig()
+	public virtual async ValueTask InitializeAsync()
+	{
+		Configuration = await LoadConfigAsync();
+		_logger = CreateLogger();
+	}
+
+	public virtual async ValueTask DisposeAsync()
+	{
+		if (_merakiClient != null)
+		{
+			await Task.Run(_merakiClient.Dispose);
+		}
+
+		GC.SuppressFinalize(this);
+	}
+
+	private static async Task<TestConfig> LoadConfigAsync()
 	{
 		// Load config from file
 		var fileInfo = new FileInfo("../../../appsettings.json");
@@ -28,18 +47,24 @@ public abstract class MerakiClientTest(ITestOutputHelper _iTestOutputHelper) : I
 		if (!fileInfo.Exists)
 		{
 			// No - hint to the user what to do
-			throw new ConfigurationException("Missing appsettings.json.  Please copy the appsettings.example.json in the project root folder and set the various values appropriately.");
+			throw new ConfigurationException("Missing appsettings.json. Please copy the appsettings.example.json in the project root folder and set the various values appropriately.");
 		}
 		// Yes
 
 		// Load in the config
-		var configuration = JsonConvert.DeserializeObject<TestConfig>(File.ReadAllText(fileInfo.FullName))
+		var json = await File.ReadAllTextAsync(fileInfo.FullName);
+		var configuration = JsonConvert.DeserializeObject<TestConfig>(json)
 			?? throw new ConfigurationException("Configuration did not deserialize");
 
 		configuration.Validate();
 
 		return configuration;
 	}
+
+	private ILogger CreateLogger()
+		=> LoggerFactory.Create(builder => _ = builder
+			.AddProvider(new XunitLoggerProvider(TestOutputHelper))
+			.SetMinimumLevel(LogLevel.Debug)).CreateLogger<MerakiClientTest>();
 
 	protected MerakiClient TestMerakiClient
 	{
@@ -98,33 +123,11 @@ public abstract class MerakiClientTest(ITestOutputHelper _iTestOutputHelper) : I
 	protected Task RemoveNetworkAsync(string networkId)
 		=> TestMerakiClient
 			.Networks
-			.DeleteNetworkAsync(networkId)
-;
+			.DeleteNetworkAsync(networkId);
 
 	protected static string DnsServer => string.Join('.', _sourceArray.Select(_ => 8));
 	protected static string PrivateNetworkFirst3Octets => "10.1.2";
 	protected static string SubnetMaskFirst3Octets => "255.255.255";
 
 	private static readonly int[] _sourceArray = [0, 1, 2, 3];
-
-	protected virtual void Dispose(bool disposing)
-	{
-		if (!_disposedValue)
-		{
-			if (disposing)
-			{
-				_merakiClient?.Dispose();
-				_logger?.Dispose();
-			}
-
-			_disposedValue = true;
-		}
-	}
-
-	public void Dispose()
-	{
-		// Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-		Dispose(disposing: true);
-		GC.SuppressFinalize(this);
-	}
 }

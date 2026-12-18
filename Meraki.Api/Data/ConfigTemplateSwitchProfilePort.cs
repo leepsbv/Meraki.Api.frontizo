@@ -1,4 +1,4 @@
-﻿namespace Meraki.Api.Data;
+namespace Meraki.Api.Data;
 
 /// <summary>
 /// Switch profile port
@@ -12,6 +12,14 @@ public class ConfigTemplateSwitchProfilePort : NamedItem
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "accessPolicyNumber")]
 	public int? AccessPolicyNumber { get; set; }
+
+	/// <summary>
+	/// The maximum number of MAC addresses for regular MAC allow list. Only applicable when 'accessPolicyType' is 'MAC allow list'.
+	/// Note: Config only supported on verions greater than ms18 only for classic switches.
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadWrite)]
+	[DataMember(Name = "macWhitelistLimit")]
+	public int? MacWhitelistLimit { get; set; }
 
 	/// <summary>
 	/// Port Id
@@ -177,6 +185,9 @@ public class ConfigTemplateSwitchProfilePort : NamedItem
 	[DataMember(Name = "allowedVlans")]
 	public string? AllowedVlans { get; set; }
 
+	/// <summary>
+	/// Gets the link negotiation capabilities
+	/// </summary>
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "linkNegotiationCapabilities")]
 	public List<string>? LinkNegotiationCapabilities { get; set; }
@@ -194,6 +205,13 @@ public class ConfigTemplateSwitchProfilePort : NamedItem
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "dot3az")]
 	public ConfigTemplateSwitchProfilePortDot3az? Dot3az { get; set; }
+
+	/// <summary>
+	/// High speed port enablement settings for C9500-32QC
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "highSpeed")]
+	public SwitchPortHighSpeed? HighSpeed { get; set; }
 
 	/// <summary>
 	/// Profile attributes

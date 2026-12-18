@@ -1,5 +1,8 @@
-﻿namespace Meraki.Api.Interfaces.Products.Camera;
+namespace Meraki.Api.Interfaces.Products.Camera;
 
+/// <summary>
+/// I Camera Sense
+/// </summary>
 public interface ICameraSense
 {
 	/// <summary>
@@ -7,6 +10,7 @@ public interface ICameraSense
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="serial">The serial id</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("getDeviceCameraSense")]
 	[Get("/devices/{serial}/camera/sense")]
 	Task<CameraSense> GetDeviceCameraSenseAsync(
@@ -19,6 +23,7 @@ public interface ICameraSense
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="serial">The serial id</param>
 	/// <param name="cameraSense">Body for updating device camera sense</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("updateDeviceCameraSense")]
 	[Put("/devices/{serial}/camera/sense")]
 	Task<CameraSense> UpdateDeviceCameraSenseAsync(
@@ -31,6 +36,7 @@ public interface ICameraSense
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="serial">The serial id</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/devices/{serial}/camera/sense/objectDetectionModels")]
 	Task<List<CameraObjectDetectionModel>> GetDeviceCameraSenseObjectDetectionModelsAsync(
 		string serial,

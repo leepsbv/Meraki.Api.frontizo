@@ -1,5 +1,8 @@
 ﻿namespace Meraki.Api.Interfaces.Products.Sensor;
 
+/// <summary>
+/// I Organization Sensor Readings History
+/// </summary>
 public interface IOrganizationSensorReadingsHistory
 {
 	/// <summary>
@@ -16,14 +19,15 @@ public interface IOrganizationSensorReadingsHistory
 	/// <param name="networkIds">Optional parameter to filter readings by network.</param>
 	/// <param name="serials">Optional parameter to filter readings by sensor.</param>
 	/// <param name="metrics">Types of sensor readings to retrieve. If no metrics are supplied, all available types of readings will be retrieved. Allowed values are temperature, humidity, water, door, tvoc, pm25, noise, indoorAirQuality, button, and battery.</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/organizations/{organizationId}/sensor/readings/history")]
 	Task<List<SensorReadingHistoric>> GetOrganizationSensorReadingsHistoryAsync(
 		string organizationId,
 		int? perPage,
 		string? startingAfter = null,
 		string? endingBefore = null,
-		string t0 = null!,
-		string t1 = null!,
+		string? t0 = null,
+		string? t1 = null,
 		double? timespan = null,
 		[AliasAs("networkIds[]")] List<string>? networkIds = null,
 		[AliasAs("serials[]")] List<string>? serials = null,

@@ -54,7 +54,14 @@ public class FloorPlan
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadWrite)]
 	[DataMember(Name = "floorNumber")]
-	public int? FloorNumber { get; set; }
+	public double? FloorNumber { get; set; }
+
+	/// <summary>
+	/// The ID of the building associated with this floor plan. Undocumented property.
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadWrite)]
+	[DataMember(Name = "buildingId")]
+	public string? BuildingId { get; set; }
 
 	/// <summary>
 	/// Devices

@@ -1,10 +1,13 @@
-﻿namespace Meraki.Api.Data;
+namespace Meraki.Api.Data;
 
+/// <summary>
+/// Ssid Radio Setting
+/// </summary>
 [DataContract]
 public class SsidRadioSetting
 {
 	/// <summary>
-	/// Gets or Sets BandOperationMode
+	/// Gets or Sets BandOperationName
 	/// </summary>
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "name")]

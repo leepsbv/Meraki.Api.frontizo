@@ -1,8 +1,13 @@
-﻿using Meraki.Api.Interfaces.Products.Licensing;
-
 namespace Meraki.Api.Sections.Products.Licensing;
 
+/// <summary>
+/// Provides access to licensing API endpoints
+/// </summary>
 public class LicensingSection
 {
-	public ILicensingSubscriptions Subscriptions { get; internal set; } = null!;
+	/// <summary>
+	/// Gets the subscriptions
+	/// </summary>
+
+	public LicensingSubscriptionsSection Subscriptions { get; internal set; } = new();
 }

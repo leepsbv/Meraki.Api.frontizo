@@ -1,4 +1,4 @@
-﻿namespace Meraki.Api.Data;
+namespace Meraki.Api.Data;
 
 /// <summary>
 /// Splash page settings
@@ -6,6 +6,9 @@
 [DataContract]
 public class SsidSplashSettings
 {
+	/// <summary>
+	/// Gets the splash method
+	/// </summary>
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "splashMethod")]
 	public string? SplashMethod { get; set; }
@@ -75,6 +78,13 @@ public class SsidSplashSettings
 	public bool? UseRedirectUrl { get; set; }
 
 	/// <summary>
+	/// The language of the splash page.
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "language")]
+	public string? Language { get; set; }
+
+	/// <summary>
 	/// Theme ID
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadUpdate)]
@@ -107,7 +117,7 @@ public class SsidSplashSettings
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "sentryEnrollment")]
-	public SentryEnrollment? sentryEnrollment { get; set; }
+	public SentryEnrollment? SentryEnrollment { get; set; }
 
 	/// <summary>
 	/// The image used in the splash page.
@@ -143,4 +153,11 @@ public class SsidSplashSettings
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "selfRegistration")]
 	public SelfRegistration? SelfRegistration { get; set; }
+
+	/// <summary>
+	/// User consent settings. Undocumented property.
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "userConsent")]
+	public UserConsent? UserConsent { get; set; }
 }

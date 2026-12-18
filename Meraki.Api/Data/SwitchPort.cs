@@ -72,6 +72,13 @@ public class SwitchPort : NamedItem
 	public string? AllowedVlans { get; set; }
 
 	/// <summary>
+	/// Undocumented
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "activeVlans")]
+	public string? ActiveVlans { get; set; }
+
+	/// <summary>
 	/// The isolation status of the switch port
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadUpdate)]
@@ -116,7 +123,7 @@ public class SwitchPort : NamedItem
 	/// <summary>
 	/// The ID of the port schedule. A value of null will clear the port schedule
 	/// </summary>
-	[ApiAccess(ApiAccess.ReadUpdate)]
+	[ApiForeignKey(typeof(SwitchPortSchedule))]
 	[DataMember(Name = "portScheduleId")]
 	[JsonProperty(NullValueHandling = NullValueHandling.Include)]
 	public string? PortScheduleId { get; set; }
@@ -164,7 +171,7 @@ public class SwitchPort : NamedItem
 	public List<string>? MacAllowList { get; set; }
 
 	/// <summary>
-	/// Undocumen ted 2025-05-04, observed value of null
+	/// The maximum number of MAC addresses for regular MAC allow list. Only applicable when 'accessPolicyType' is 'MAC allow list'.
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "macWhitelistLimit")]
@@ -191,6 +198,9 @@ public class SwitchPort : NamedItem
 	[DataMember(Name = "stormControlEnabled")]
 	public bool? StormControlEnabled { get; set; }
 
+	/// <summary>
+	/// Available link speeds for the switch port.
+	/// </summary>
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "linkNegotiationCapabilities")]
 	public List<string>? LinkNegotiationCapabilities { get; set; }
@@ -208,6 +218,13 @@ public class SwitchPort : NamedItem
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "dot3az")]
 	public SwitchPortDot3az? Dot3az { get; set; }
+
+	/// <summary>
+	/// High speed port enablement settings for C9500-32QC
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "highSpeed")]
+	public SwitchPortHighSpeed? HighSpeed { get; set; }
 
 	/// <summary>
 	/// Profile attributes

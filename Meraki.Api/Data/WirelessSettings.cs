@@ -49,6 +49,13 @@ public class WirelessSettings
 	public string UpgradeStrategy { get; set; } = "minimizeUpgradeTime";
 
 	/// <summary>
+	/// Upgrade settings for the network
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "upgrade")]
+	public WirelessSettingsUpgrade? Upgrade { get; set; }
+
+	/// <summary>
 	/// Undocumented at July 2023
 	/// The regulatory domain is determined automatically by Meraki based on the country location of the organization.
 	/// It does not appear that these settings can be changed.
@@ -56,4 +63,25 @@ public class WirelessSettings
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "regulatoryDomain")]
 	public WirelessSettingsRegulatoryDomain RegulatoryDomain { get; set; } = new();
+
+	/// <summary>
+	/// Undocumented
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "predownloadFirmware")]
+	public bool? PredownloadFirmware { get; set; }
+
+	/// <summary>
+	/// Multicast to unicast conversion settings. Undocumented property.
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "multicastToUnicastConversion")]
+	public MulticastToUnicastConversion? MulticastToUnicastConversion { get; set; }
+
+	/// <summary>
+	/// Local RADIUS server settings for the network
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "localRadiusServer")]
+	public WirelessSettingsLocalRadiusServer? LocalRadiusServer { get; set; }
 }

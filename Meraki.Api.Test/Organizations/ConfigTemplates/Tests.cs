@@ -17,7 +17,8 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 				{
 					Name = configurationTemplateName,
 					TimeZone = timeZone
-				});
+				},
+				cancellationToken: CancellationToken);
 		_ = createResult.Should().NotBeNull();
 
 		try
@@ -29,7 +30,8 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 				.ConfigTemplates
 				.GetOrganizationConfigTemplateAsync(
 					Configuration.TestOrganizationId,
-					createResult.Id);
+					createResult.Id,
+					cancellationToken: CancellationToken);
 			_ = refetchedConfigurationTemplate.Should().NotBeNull();
 			_ = refetchedConfigurationTemplate.Name.Should().Be(configurationTemplateName);
 			_ = refetchedConfigurationTemplate.TimeZone.Should().Be(timeZone);
@@ -45,7 +47,8 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 					{
 						Name = configurationTemplateName + "x",
 						TimeZone = timeZone
-					});
+					},
+					cancellationToken: CancellationToken);
 
 			// Read 2
 			var refetchedConfigurationTemplate2 =
@@ -54,7 +57,8 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 				.ConfigTemplates
 				.GetOrganizationConfigTemplateAsync(
 					Configuration.TestOrganizationId,
-					createResult.Id);
+					createResult.Id,
+					cancellationToken: CancellationToken);
 			_ = refetchedConfigurationTemplate2.Should().NotBeNull();
 			_ = refetchedConfigurationTemplate2.Name.Should().Be(configurationTemplateName + "x");
 			_ = refetchedConfigurationTemplate2.TimeZone.Should().Be(timeZone);
@@ -64,10 +68,13 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 				.Appliance
 				.Vlans
 				.Settings
-				.UpdateNetworkApplianceVlansSettingsAsync(createResult.Id, new VlansEnabledState
-				{
-					Enabled = true
-				});
+				.UpdateNetworkApplianceVlansSettingsAsync(
+					createResult.Id,
+					new VlansEnabledState
+					{
+						Enabled = true
+					},
+					cancellationToken: CancellationToken);
 
 			// Set VLAN info
 			_ = await TestMerakiClient
@@ -81,7 +88,8 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 						Name = "VLAN 2",
 						Subnet = $"{PrivateNetworkFirst3Octets}.0/24",
 						ApplianceIp = $"{PrivateNetworkFirst3Octets}.1"
-					});
+					},
+					cancellationToken: CancellationToken);
 		}
 		finally
 		{
@@ -90,7 +98,8 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 				.ConfigTemplates
 				.DeleteOrganizationConfigTemplateAsync(
 					Configuration.TestOrganizationId,
-					createResult.Id);
+					createResult.Id,
+					cancellationToken: CancellationToken);
 		}
 	}
 
@@ -108,7 +117,10 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 		var result = await TestMerakiClient
 			.Organizations
 			.Networks
-			.GetOrganizationNetworksAsync(Configuration.TestOrganizationId, configurationTemplate.Id);
+			.GetOrganizationNetworksAsync(
+				Configuration.TestOrganizationId,
+				configurationTemplate.Id,
+				cancellationToken: CancellationToken);
 		_ = result.Should().NotBeNull();
 	}
 
@@ -121,8 +133,13 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 		foreach (var configurationTemplate in configurationTemplates.Take(3))
 		{
 			var switchProfiles = await TestMerakiClient
-				.Switch.ConfigTemplates.Profiles
-				.GetOrganizationConfigTemplateSwitchProfilesAsync(Configuration.TestOrganizationId, configurationTemplate.Id);
+				.Switch
+				.ConfigTemplates
+				.Profiles
+				.GetOrganizationConfigTemplateSwitchProfilesAsync(
+					Configuration.TestOrganizationId,
+					configurationTemplate.Id,
+					cancellationToken: CancellationToken);
 			_ = switchProfiles.Should().BeOfType<List<SwitchProfile>>();
 			_ = switchProfiles.Should().NotBeNull();
 			if (switchProfiles.Count > 0)
@@ -137,8 +154,9 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 		var configurationTemplates = await TestMerakiClient
 			.Organizations
 			.ConfigTemplates
-			.GetOrganizationConfigTemplatesAsync(Configuration.TestOrganizationId)
-			.ConfigureAwait(false);
+			.GetOrganizationConfigTemplatesAsync(
+				Configuration.TestOrganizationId,
+				cancellationToken: CancellationToken);
 		_ = configurationTemplates.Should().BeOfType<List<ConfigurationTemplate>>();
 		_ = configurationTemplates.Should().NotBeNull();
 		return configurationTemplates;

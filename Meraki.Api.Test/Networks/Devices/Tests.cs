@@ -10,7 +10,7 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 		var result = await TestMerakiClient
 			.Networks
 			.Devices
-			.GetNetworkDevicesAsync(network.Id);
+			.GetNetworkDevicesAsync(network.Id, cancellationToken: CancellationToken);
 		_ = result.Should().BeOfType<List<Device>>();
 		_ = result.Should().NotBeNull();
 	}
@@ -21,22 +21,20 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 		var devices = await TestMerakiClient
 			.Networks
 			.Devices
-			.GetNetworkDevicesAsync(Configuration.TestCameraNetworkId);
+			.GetNetworkDevicesAsync(Configuration.TestCameraNetworkId, cancellationToken: CancellationToken);
 
 		_ = devices
 			.Should()
-			.NotBeNull()
-			.And
-			.NotBeEmpty();
+			.NotBeNullOrEmpty();
 
 		var deviceSerial = devices[0].Serial;
 
 		var device = await TestMerakiClient
 			.Devices
-			.GetDeviceAsync(deviceSerial);
+			.GetDeviceAsync(deviceSerial, cancellationToken: CancellationToken);
 		_ = device.Should().NotBeNull();
 
-		_ = device.Serial.Should().Equals(deviceSerial);
+		_ = device.Serial.Should().Be(deviceSerial);
 		_ = device.Firmware.Should().NotBeNull();
 	}
 
@@ -46,13 +44,11 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 		var devices = await TestMerakiClient
 			.Networks
 			.Devices
-			.GetNetworkDevicesAsync(Configuration.TestCameraNetworkId);
+			.GetNetworkDevicesAsync(Configuration.TestCameraNetworkId, cancellationToken: CancellationToken);
 
 		_ = devices
 			.Should()
-			.NotBeNull()
-			.And
-			.NotBeEmpty();
+			.NotBeNullOrEmpty();
 
 		_ = devices.TrueForAll(d => d.GetModelType() == ModelType.Camera);
 	}

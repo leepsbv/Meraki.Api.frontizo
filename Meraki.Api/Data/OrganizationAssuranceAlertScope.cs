@@ -1,5 +1,8 @@
-﻿namespace Meraki.Api.Data;
+namespace Meraki.Api.Data;
 
+/// <summary>
+/// Organization Assurance Alert Scope
+/// </summary>
 [DataContract]
 public class OrganizationAssuranceAlertScope
 {
@@ -16,6 +19,13 @@ public class OrganizationAssuranceAlertScope
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "peers")]
 	public List<string> Peers { get; set; } = [];
+
+	/// <summary>
+	/// Other affected items by the alert
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "others")]
+	public List<string> Others { get; set; } = [];
 
 	/// <summary>
 	/// Description of affected devices

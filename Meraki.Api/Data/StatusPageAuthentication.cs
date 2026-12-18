@@ -1,4 +1,4 @@
-﻿namespace Meraki.Api.Data;
+namespace Meraki.Api.Data;
 
 /// <summary>
 /// Authentication
@@ -25,6 +25,12 @@ public class StatusPageAuthentication
 	/// </summary>
 	[ApiAccess(ApiAccess.Update)]
 	[DataMember(Name = "password")]
-	// [JsonProperty(NullValueHandling = NullValueHandling.Include)] - not using this so that we don't accidentally clear passwords
 	public string? Password { get; set; }
+
+	/// <summary>
+	/// Undocumented - Assumed to indicate whether a password has been set. Read-only.
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "passwordSet")]
+	public bool? PasswordSet { get; set; }
 }

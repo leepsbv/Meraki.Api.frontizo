@@ -17,6 +17,7 @@ auth
 bgp
 bindable
 bitrate
+BLE
 bluetooth
 bpdu
 Bpduguard
@@ -37,6 +38,7 @@ Deconstruct
 des
 desc
 deserialization
+deserialize
 dhcp
 Diffie
 disassoc
@@ -116,6 +118,7 @@ Paket
 param
 params
 passphrase
+PCAP
 pii
 plugin
 png
@@ -132,11 +135,13 @@ rtt
 saml
 saturday
 Silverlight
+SKUs
 sm
 snmp
 snupkg
 ssid
 ssids
+subnet
 subnetted
 subtab
 sunday
@@ -156,6 +161,7 @@ udp
 unassign
 uplink
 uplinks
+URI
 Url
 urls
 username
@@ -165,7 +171,9 @@ vap
 vlan
 vlans
 vpn
+VRF
 vrrp
+VTP
 webhook
 webhooks
 wednesday
@@ -177,3 +185,5 @@ workflows
 wpa
 wwwroot
 Xamarin
+XUnit
+Zigbee

@@ -1,5 +1,8 @@
-﻿namespace Meraki.Api.Interfaces.General.Networks;
+namespace Meraki.Api.Interfaces.General.Networks;
 
+/// <summary>
+/// I Networks Clients Splash Authorization Status
+/// </summary>
 public interface INetworksClientsSplashAuthorizationStatus
 {
 	/// <summary>
@@ -8,6 +11,7 @@ public interface INetworksClientsSplashAuthorizationStatus
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
 	/// <param name="clientId">The client id</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("getNetworkClientSplashAuthorizationStatus")]
 	[Get("/networks/{networkId}/clients/{clientId}/splashAuthorizationStatus")]
 	Task<ClientSplashAuthorizationStatusUpdateRequest> GetNetworkClientSplashAuthorizationStatusAsync(
@@ -22,6 +26,7 @@ public interface INetworksClientsSplashAuthorizationStatus
 	/// <param name="networkId">The network id</param>
 	/// <param name="clientId">The client id</param>
 	/// <param name="updateNetworkClientSplashAuthorizationStatus">Body for updating client's splash authorization</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("updateNetworkClientSplashAuthorizationStatus")]
 	[Put("/networks/{networkId}/clients/{clientId}/splashAuthorizationStatus")]
 	Task<ClientSplashAuthorizationStatusUpdateRequest> UpdateNetworkClientSplashAuthorizationStatusAsync(

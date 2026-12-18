@@ -98,6 +98,7 @@ public partial class MerakiClient
 		{ "Q2QY", "Z3C-HW-WW" },
 		{ "Q2RD", "MR30H" },
 		{ "Q2RN", "MX65W" },
+		{ "Q2RP", "MS320-48"},
 		{ "Q2SV", "MV22X" },
 		{ "Q2SX", "MS210-24P" },
 		{ "Q2SW", "MX250" },
@@ -127,15 +128,14 @@ public partial class MerakiClient
 		{ "Q2ZP", "MS350-48FP" },
 		{ "Q2ZY", "MG41" },
 		{ "Q2ZZ", "C9X00" },
-
 		{ "Q3AA", "MR45" },
 		{ "Q3AB", "MR56" },
 		{ "Q3AC", "MR46" },
 		{ "Q3AD", "MR46E" },
 		{ "Q3AE", "MR86" },
-		{ "Q3AL", "MR44" },
 		{ "Q3AJ", "MR36" },
 		{ "Q3AK", "MR76" },
+		{ "Q3AL", "MR44" },
 		{ "Q3AN", "MR36H" },
 		{ "Q3AP", "MR57" },
 		{ "Q3AS", "MR28" },
@@ -155,6 +155,7 @@ public partial class MerakiClient
 		{ "Q3DE", "MS125-48FP" },
 		{ "Q3EA", "MS390-24" },
 		{ "Q3EB", "MS390-24P" },
+		{ "Q3EC", "MS390-24U"},
 		{ "Q3ED", "MS390-24UX" },
 		{ "Q3EF", "MS390-48P" },
 		{ "Q3EH", "MS390-48UX" },
@@ -167,18 +168,27 @@ public partial class MerakiClient
 		{ "Q3GC", "MG52" },
 		{ "Q3GD", "MG52E" },
 		{ "Q3KA", "MR36" },
+		{ "Q3KB", "MR36H"},
 		{ "Q3KD", "MR46" },
+		{ "Q3KG", "MR86" },
+		{ "Q3KH", "MR46E" },
 		{ "Q3LA", "MX95" },
 		{ "Q3LB", "MX105" },
 		{ "Q3LE", "MX75" },
+		{ "Q3LL", "MS130-8" },
 		{ "Q3LM", "MS130-8P" },
 		{ "Q3LN", "MS130-8X" },
 		{ "Q3LP", "MS130-12X" },
 		{ "Q3LR", "MS130-24P" },
 		{ "Q3LS", "MS130-24X" },
+		{ "Q3LU", "MS130-48P" },
 		{ "Q3LV", "MS130-48X" },
 		{ "Q3LW", "MS130-8P-I" },
-
+		{ "Q3MG", "MS130-48X" },
+		{ "Q3NE", "MR46E" },
+		{ "Q3NJ", "MR76" },
+		{ "Q3NM", "MV13" },
+		{ "Q3PD", "MG52E" },
 		{ "Q4AA", "MS120-8" },
 		{ "Q4AB", "MS120-8LP" },
 		{ "Q4AC", "MS120-8FP" },
@@ -190,7 +200,9 @@ public partial class MerakiClient
 		{ "Q4AT", "MS210-48" },
 		{ "Q4AU", "MS210-48LP" },
 		{ "Q4AV", "MS210-48FP" },
+		{ "Q4BG", "MS390-48U" },
 		{ "Q4BJ", "MS390-48UX2" },
+		{ "Q4BF", "MS390-48P" },
 		{ "Q4CB", "MS130-8P" },
 		{ "Q4CC", "MS130-8X" },
 		{ "Q4CD", "MS130-12X" },
@@ -199,10 +211,13 @@ public partial class MerakiClient
 		{ "Q4DB", "MS120-8FP" },
 		{ "Q4DD", "MS120-24P" },
 		{ "Q4DE", "MS120-24P" },
+		{ "Q4DG", "MS120-48LP"},
 		{ "Q4DH", "MS120-48LP" },
 		{ "Q4DJ", "MS120-48FP" },
 		{ "Q4DK", "MS120-48FP" },
+		{ "Q4DM", "MS125-24P"  },
 		{ "Q4DN", "MS125-24P" },
+		{ "Q4DQ", "MS125-48LP" },
 		{ "Q4DR", "MS125-48LP" },
 		{ "Q4DT", "MS125-48FP" },
 		{ "Q4EB", "MV23X" },
@@ -211,13 +226,16 @@ public partial class MerakiClient
 		{ "Q4EF", "MV33" },
 		{ "Q4EG", "MV53X" },
 		{ "Q4EH", "MV23M" },
+		{ "Q4EM", "MV13M"},
+		{ "Q4EN", "MV33M" },
 		{ "Q4EP", "MV84X" },
 		{ "Q4FA", "MS130R-8P" },
 		{ "Q4GG", "MS150-24P" },
 		{ "Q4GJ", "MS150-48LP" },
 		{ "Q4GL", "MS150-24MP" },
+		{ "Q4GX", "MS150-48FP-4X" },
+		{ "Q4GZ", "MS150-48MP-4X" },
 		{ "Q4HF", "MX650" },
-
 		{ "Q5AA", "CW9162I" },
 		{ "Q5AB", "CW9162I" },
 		{ "Q5AC", "CW9164I" },
@@ -227,22 +245,29 @@ public partial class MerakiClient
 		{ "Q5AL", "CW9164I" },
 		{ "Q5AM", "CW9166I" },
 		{ "Q5AN", "CW9164I" },
+		{ "Q5AR", "CW9166I"},
 		{ "Q5BA", "CW9178I" },
 		{ "Q5BB", "CW9176I" },
 		{ "Q5BC", "CW9176D1" },
 		{ "Q5BD", "CW9172H" },
 		{ "Q5BE", "CW9172I" },
 		{ "Q5BJ", "CW9178I" },
+		{ "Q5BK", "CW9176I"},
 		{ "Q5JC", "C9300X-12Y" },
 		{ "Q5JD", "C9300X-24Y" },
 		{ "Q5JG", "C9300L-24P-4X" },
+		{ "Q5JK", "C9300L-48PF-4X" },
+		{ "Q5JM", "C9300X-48HXN" },
 		{ "Q5JQ", "C9300X-48TX" },
 		{ "Q5KA", "C9300-24P" },
 		{ "Q5KB", "C9300-24T" },
 		{ "Q5KE", "C9300-48P" },
 		{ "Q5KG", "C9300-48U" },
+		{ "Q5KH", "C9300-48UN"},
+		{ "Q5KJ", "C9300-48UXM" },
 		{ "Q5TA", "C9300-24P" },
 		{ "Q5TC", "C9300-24U" },
+		{ "Q5TE", "C9300-48P" },
 		{ "Q5TF", "C9300-48T" },
 		{ "Q5TH", "C9300-48UN" },
 		{ "Q5TM", "C9300X-12Y" },
@@ -253,7 +278,65 @@ public partial class MerakiClient
 		{ "Q5UB", "C9200L-24P-4X" },
 		{ "Q5UF", "C9200L-48P-4X" },
 		{ "Q5UK", "C9200L-24T-4G" },
-		{ "Q5UL", "C9200L-24P-4G" }
+		{ "Q5UL", "C9200L-24P-4G" },
+		{ "Q5VC", "C9200CX-8UXG-2X" },
+		// Added 2026-06-19 from DataMagic prod logs (serials seen in Meraki inventory but previously unmapped)
+		{ "Q2AY", "MS355-24X" },
+		{ "Q2CY", "MS355-48X" },
+		{ "Q2SY", "MG21E-NA" },
+		{ "Q2UV", "MV63" },
+		{ "Q3FF", "Z4" },
+		{ "Q3FG", "Z4C" },
+		{ "Q3KJ", "MR36" },
+		{ "Q3MF", "MS130-24X" },
+		{ "Q3MM", "MX67" },
+		{ "Q3MV", "CW9162I" },
+		{ "Q3MW", "CW9163E" },
+		{ "Q3ND", "MR44" },
+		{ "Q3NF", "MR46" },
+		{ "Q3NH", "MR57" },
+		{ "Q3PE", "MG52" },
+		{ "Q3PF", "MR36" },
+		{ "Q4CF", "MS130-24P" },
+		{ "Q4CG", "MS130-24X" },
+		{ "Q4GP", "MS150-24P-4G" },
+		{ "Q4GR", "MS150-48LP-4G" },
+		{ "Q4GS", "MS150-48FP-4G" },
+		{ "Q5BF", "CW9174I" },
+		{ "Q5BP", "CW9171I" },
+		{ "Q5FF", "C9200L-48P-4X" },
+		{ "Q5FN", "C9200L-48P-4G" },
+		{ "Q5JA", "C9300-24S" },
+		{ "Q5JB", "C9300-48S" },
+		{ "Q5JH", "C9300L-24T-4X" },
+		{ "Q5JJ", "C9300L-48P-4X" },
+		{ "Q5JN", "C9300X-24HX" },
+		{ "Q5JP", "C9300X-48HX" },
+		{ "Q5KC", "C9300-24U" },
+		{ "Q5TB", "C9300-24T" },
+		{ "Q5TG", "C9300-48U" },
+		{ "Q5TQ", "C9300L-48UXG-4X" },
+		{ "Q5TT", "C9300L-48P-4X" },
+		{ "Q5TY", "C9300X-48HX" },
+		{ "Q5UN", "C9200L-48P-4G" },
+		{ "Q5UV", "C9200-48P" },
+		{ "Q5VP", "C9300L-24P-4G" },
+		{ "Q5VZ", "C9500-24Y4C" },
+		// Added 2026-06-22 from DataMagic prod logs (serials seen in Meraki inventory but previously unmapped)
+		{ "Q5ET", "CW9172I" },
+		// Added 2026-06-27 from DataMagic prod logs (serials seen in Meraki inventory but previously unmapped)
+		{ "Q4SA", "C8111-G2" },
+		// Added 2026-07-15 from DataMagic prod logs (serials seen in Meraki inventory but previously unmapped)
+		{ "Q3MX", "CW9164I" },
+		// Added 2026-07-27 from DataMagic prod logs (serials seen in Meraki inventory but previously unmapped)
+		{ "Q3NK", "MR78" },
+		// Added 2026-08-25 from DataMagic prod logs (serials seen in Meraki inventory but previously unmapped)
+		{ "Q4NC", "C8455-G2" },
+		{ "Q5CA", "C9350-48HX" },
+		{ "Q5VB", "C9200CX-8P-2X2G" },
+		// Added 2026-08-26 from DataMagic prod logs (serials seen in Meraki inventory but previously unmapped)
+		{ "Q5BH", "CW9179F" },
+		{ "Q5BL", "CW9176D1" },
 	};
 
 	/// <summary>
@@ -1017,16 +1100,26 @@ public partial class MerakiClient
 			throw new ArgumentException("Serial number should be in the format XXXX-XXXX-XXXX", nameof(serialNumber));
 		}
 
+#if NETSTANDARD2_0
 		var model = _serialNumberModels.TryGetValue(serialNumber.Substring(0, 4), out var m)
 			? m
 			: null;
+#else
+		var model = _serialNumberModels.TryGetValue(serialNumber[..4], out var m)
+			? m
+			: null;
+#endif
 
 		var productType =
 			model is null ? null :
 			model.StartsWith("MX", StringComparison.Ordinal)
 				|| model.StartsWith("vMX", StringComparison.Ordinal)
 				|| model.StartsWith("VMX", StringComparison.Ordinal)
+#if NETSTANDARD2_0
 				|| model.StartsWith("Z", StringComparison.Ordinal)
+#else
+				|| model.StartsWith('Z')
+#endif
 					? ProductType.Appliance :
 			model.StartsWith("MS", StringComparison.Ordinal)
 				|| model.StartsWith("C9", StringComparison.Ordinal)

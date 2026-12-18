@@ -1,4 +1,4 @@
-namespace Meraki.Api.Interfaces.Products.Licensing;
+﻿namespace Meraki.Api.Interfaces.Products.Licensing;
 
 /// <summary>
 /// Represents a collection of functions to interact with the API endpoints
@@ -10,6 +10,7 @@ public interface ILicensingSubscriptions
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="licensingSubscriptionClaimRequest">The subscription to be claimed</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("claimAdministeredLicensingSubscriptionSubscriptions")]
 	[Post("/administered/licensing/subscription/subscriptions/claim")]
 	Task<LicensingSubscriptionClaim> ClaimAdministeredLicensingSubscriptionSubscriptionsAsync(
@@ -23,6 +24,7 @@ public interface ILicensingSubscriptions
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="subscriptionId">Subscription ID</param>
 	/// <param name="licensingSubscriptionBindRequest">The subscription to be claimed</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("bindAdministeredLicensingSubscriptionSubscription")]
 	[Post("/administered/licensing/subscription/subscriptions/{subscriptionId}/bind")]
 	Task<LicensingSubscriptionBindings> BindAdministeredLicensingSubscriptionSubscriptionAsync(
@@ -42,20 +44,23 @@ public interface ILicensingSubscriptions
 	/// <param name="organizationIds">Organizations to get associated subscriptions for</param>
 	/// <param name="statuses">List of statuses that returned subscriptions can have</param>
 	/// <param name="productTypes">List of product types that returned subscriptions need to have entitlements for.</param>
+	/// <param name="skus">List of SKUs that returned subscriptions need to have entitlements for.</param>
 	/// <param name="startDate">Filter subscriptions by start date, ISO 8601 format. To filter with a range of dates, use 'startDate[]=?' in the request. Accepted options include lt, gt, lte, gte.</param>
 	/// <param name="endDate">Filter subscriptions by end date, ISO 8601 format. To filter with a range of dates, use 'endDate[]=?' in the request. Accepted options include lt, gt, lte, gte.</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("getAdministeredLicensingSubscriptionSubscriptions")]
 	[Get("/administered/licensing/subscription/subscriptions")]
 	Task<List<LicensingSubscriptionSubscription>> GetAdministeredLicensingSubscriptionSubscriptionsAsync(
 		int? perPage = 1000,
-		string startingAfter = null!,
-		string endingBefore = null!,
-		[AliasAs("subscriptionIds[]")] List<string> subscriptionIds = null!,
-		[AliasAs("organizationIds[]")] List<string> organizationIds = null!,
-		[AliasAs("statuses[]")] List<string> statuses = null!,
-		[AliasAs("productTypes[]")] List<string> productTypes = null!,
-		string startDate = null!,
-		string endDate = null!,
+		string? startingAfter = null,
+		string? endingBefore = null,
+		[AliasAs("subscriptionIds[]")] List<string>? subscriptionIds = null,
+		[AliasAs("organizationIds[]")] List<string>? organizationIds = null,
+		[AliasAs("statuses[]")] List<string>? statuses = null,
+		[AliasAs("productTypes[]")] List<string>? productTypes = null,
+		[AliasAs("skus[]")] List<string>? skus = null,
+		string? startDate = null,
+		string? endDate = null,
 		CancellationToken cancellationToken = default
 		);
 
@@ -70,6 +75,7 @@ public interface ILicensingSubscriptions
 		[AliasAs("organizationIds[]")] List<string>? organizationIds,
 		[AliasAs("statuses[]")] List<string>? statuses,
 		[AliasAs("productTypes[]")] List<string>? productTypes,
+		[AliasAs("skus[]")] List<string>? skus,
 		string? startDate,
 		string? endDate,
 		CancellationToken cancellationToken = default
@@ -80,6 +86,7 @@ public interface ILicensingSubscriptions
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="licensingClaimKeyValidationRequest">The Claim Key validation request</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("validateAdministeredLicensingSubscriptionSubscriptionsClaimKey")]
 	[Post("/administered/licensing/subscription/subscriptions/claimKey/validate")]
 	Task<LicensingClaimKeyValidation> ValidateAdministeredLicensingSubscriptionSubscriptionsClaimKey(

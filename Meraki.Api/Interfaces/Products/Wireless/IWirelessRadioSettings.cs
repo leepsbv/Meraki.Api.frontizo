@@ -6,10 +6,11 @@ namespace Meraki.Api.Interfaces.Products.Wireless;
 public interface IWirelessRadioSettings
 {
 	/// <summary>
-	/// Return the radio settings of a device
+	/// Return the manually configured radio settings overrides of a device, which take precedence over RF profiles.
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="serial">The serial number</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/devices/{serial}/wireless/radio/settings")]
 	Task<WirelessRadioSettings> GetDeviceWirelessRadioSettingsAsync(
 		string serial,
@@ -17,11 +18,12 @@ public interface IWirelessRadioSettings
 		);
 
 	/// <summary>
-	/// Update the radio settings of a device
+	/// Update the radio settings overrides of a device, which take precedence over RF profiles.
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="serial">The serial number</param>
 	/// <param name="updateNetworkDeviceWirelessRadioSettings">Body for updating radio settings</param>
+	/// <param name="cancellationToken"></param>
 	[Put("/devices/{serial}/wireless/radio/settings")]
 	Task<WirelessRadioSettings> UpdateDeviceWirelessRadioSettingsAsync(
 		string serial,

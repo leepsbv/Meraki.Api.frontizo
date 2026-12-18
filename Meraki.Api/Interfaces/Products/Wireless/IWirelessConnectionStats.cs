@@ -1,5 +1,8 @@
 ﻿namespace Meraki.Api.Interfaces.Products.Wireless;
 
+/// <summary>
+/// I Wireless Connection Stats
+/// </summary>
 public interface IWirelessConnectionStats
 {
 	/// <summary>
@@ -14,16 +17,17 @@ public interface IWirelessConnectionStats
 	/// <param name="ssid">Filter results by SSID (optional)</param>
 	/// <param name="vlan">Filter results by VLAN (optional)</param>
 	/// <param name="apTag">Filter results by AP Tag (optional)</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/networks/{networkId}/wireless/connectionStats")]
 	Task<ConnectionStats> GetNetworkWirelessConnectionStatsAsync(
 		string networkId,
-		string t0 = null!,
-		string t1 = null!,
+		string? t0 = null,
+		string? t1 = null,
 		double? timespan = null,
-		string band = null!,
+		string? band = null,
 		int? ssid = null,
 		int? vlan = null,
-		string apTag = null!,
+		string? apTag = null,
 		CancellationToken cancellationToken = default);
 
 	/// <summary>
@@ -38,15 +42,16 @@ public interface IWirelessConnectionStats
 	/// <param name="ssid">Filter results by SSID (optional)</param>
 	/// <param name="vlan">Filter results by VLAN (optional)</param>
 	/// <param name="apTag">Filter results by AP Tag (optional)</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/devices/{serial}/wireless/connectionStats")]
 	Task<NetworkDeviceConnectionStats> GetDeviceWirelessConnectionStatsAsync(
 		string serial,
-		string t0 = null!,
-		string t1 = null!,
+		string? t0 = null,
+		string? t1 = null,
 		double? timespan = null,
-		string band = null!,
+		string? band = null,
 		int? ssid = null,
 		int? vlan = null,
-		string apTag = null!,
+		string? apTag = null,
 		CancellationToken cancellationToken = default);
 }
