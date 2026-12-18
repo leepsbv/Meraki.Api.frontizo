@@ -1,4 +1,4 @@
-namespace Meraki.Api.Interfaces.General.Networks;
+﻿namespace Meraki.Api.Interfaces.General.Networks;
 
 /// <summary>
 /// Represents a collection of functions to interact with the API endpoints
@@ -10,6 +10,7 @@ public interface INetworksAlertsSettings
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("getNetworkAlertsSettings")]
 	[Get("/networks/{networkId}/alerts/settings")]
 	Task<NetworkAlertSettings> GetNetworkAlertsSettingsAsync(
@@ -22,10 +23,11 @@ public interface INetworksAlertsSettings
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
 	/// <param name="updateNetworkAlertSettings">Body for updating network alert settings</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("updateNetworkAlertsSettings")]
 	[Put("/networks/{networkId}/alerts/settings")]
 	Task<NetworkAlertSettings> UpdateNetworkAlertsSettingsAsync(
 		string networkId,
-		[Body] NetworkAlertSettings updateNetworkAlertSettings = null!,
+		[Body] NetworkAlertSettings? updateNetworkAlertSettings = null,
 		CancellationToken cancellationToken = default);
 }

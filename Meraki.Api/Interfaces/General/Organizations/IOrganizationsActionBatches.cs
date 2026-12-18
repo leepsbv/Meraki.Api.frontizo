@@ -1,4 +1,4 @@
-namespace Meraki.Api.Interfaces.General.Organizations;
+﻿namespace Meraki.Api.Interfaces.General.Organizations;
 
 /// <summary>
 /// Represents a collection of functions to interact with the API endpoints
@@ -11,6 +11,7 @@ public interface IOrganizationsActionBatches
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="organizationId">The organization id</param>
 	/// <param name="createOrganizationActionBatch">Body for creating organization action batch</param>
+	/// <param name="cancellationToken"></param>
 	[Post("/organizations/{organizationId}/actionBatches")]
 	Task<ActionBatch> CreateOrganizationActionBatchAsync(
 		string organizationId,
@@ -23,6 +24,7 @@ public interface IOrganizationsActionBatches
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="organizationId">The organization id</param>
 	/// <param name="actionBatchId"></param>
+	/// <param name="cancellationToken"></param>
 	[Delete("/organizations/{organizationId}/actionBatches/{actionBatchId}")]
 	Task DeleteOrganizationActionBatchAsync(
 		string organizationId,
@@ -36,6 +38,7 @@ public interface IOrganizationsActionBatches
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="organizationId">The organization id</param>
 	/// <param name="actionBatchId">The action batch id</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/organizations/{organizationId}/actionBatches/{actionBatchId}")]
 	Task<ActionBatch> GetOrganizationActionBatchAsync(
 		string organizationId,
@@ -49,6 +52,7 @@ public interface IOrganizationsActionBatches
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="organizationId">The organization id</param>
 	/// <param name="status">Filter batches by status. Valid types are pending, completed, and failed.</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/organizations/{organizationId}/actionBatches")]
 	Task<List<ActionBatch>> GetOrganizationActionBatchesAsync(
 		string organizationId,
@@ -62,10 +66,11 @@ public interface IOrganizationsActionBatches
 	/// <param name="organizationId">The organization id</param>
 	/// <param name="actionBatchId">The action batch id</param>
 	/// <param name="updateOrganizationActionBatch">Body for updating organization action batch</param>
+	/// <param name="cancellationToken"></param>
 	[Put("/organizations/{organizationId}/actionBatches/{actionBatchId}")]
 	Task<ActionBatch> UpdateOrganizationActionBatchAsync(
 		string organizationId,
 		string actionBatchId,
-		[Body] ActionBatchUpdateRequest updateOrganizationActionBatch = null!,
+		[Body] ActionBatchUpdateRequest? updateOrganizationActionBatch = null,
 		CancellationToken cancellationToken = default);
 }

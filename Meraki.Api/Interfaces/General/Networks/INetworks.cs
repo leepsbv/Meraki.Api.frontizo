@@ -1,5 +1,8 @@
-﻿namespace Meraki.Api.Interfaces.General.Networks;
+namespace Meraki.Api.Interfaces.General.Networks;
 
+/// <summary>
+/// I Networks
+/// </summary>
 public interface INetworks
 {
 	/// <summary>
@@ -7,6 +10,7 @@ public interface INetworks
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
+	/// <param name="cancellationToken"></param>
 	/// <returns>Task of Object</returns>
 	[ApiOperationId("getNetwork")]
 	[Get("/networks/{networkId}")]
@@ -20,6 +24,7 @@ public interface INetworks
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
 	/// <param name="networkUpdateRequest">Body for updating a network</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("updateNetwork")]
 	[Put("/networks/{networkId}")]
 	Task<Network> UpdateNetworkAsync(
@@ -33,6 +38,7 @@ public interface INetworks
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("deleteNetwork")]
 	[Delete("/networks/{networkId}")]
 	Task DeleteNetworkAsync(
@@ -44,7 +50,8 @@ public interface INetworks
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
-	/// <param name="configurationTemplateBindRequest">Body for binding a network</param>
+	/// <param name="configurationTemplateBindRequest">Body for binding a network to a template</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("bindNetwork")]
 	[Post("/networks/{networkId}/bind")]
 	Task BindNetworkAsync(
@@ -57,6 +64,7 @@ public interface INetworks
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("splitNetwork")]
 	[Post("/networks/{networkId}/split")]
 	Task<SplitNetworkResponse> SplitNetworkAsync(
@@ -68,12 +76,13 @@ public interface INetworks
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
-	/// <param name="RetainConfigs">Optional boolean to retain all the current configs given by the template.</param>
+	/// <param name="configurationTemplateUnbindRequest">Body for unbinding from a template.</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("unbindNetwork")]
 	[Post("/networks/{networkId}/unbind")]
 	Task<Network> UnbindNetworkAsync(
 		string networkId,
-		bool? RetainConfigs = null,
+		[Body] ConfigurationTemplateUnbindRequest configurationTemplateUnbindRequest,
 		CancellationToken cancellationToken = default
 		);
 }

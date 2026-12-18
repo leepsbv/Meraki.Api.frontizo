@@ -10,8 +10,8 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 		var result = await TestMerakiClient
 			.Networks
 			.Clients
-			.GetNetworkClientsAsync(network.Id);
-		_ = result.Should().BeOfType<List<Client>>();
+			.GetNetworkClientsAsync(network.Id, cancellationToken: CancellationToken);
+		_ = result.Should().BeOfType<List<global::Meraki.Api.Data.Client>>();
 		_ = result.Should().NotBeNull();
 	}
 
@@ -27,8 +27,8 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 		var result = await TestMerakiClient
 			.Networks
 			.Clients
-			.GetNetworkClientAsync(network.Id, Configuration.TestMac);
-		_ = result.Should().BeOfType<List<Client>>();
+			.GetNetworkClientAsync(network.Id, Configuration.TestMac, cancellationToken: CancellationToken);
+		_ = result.Should().BeOfType<List<global::Meraki.Api.Data.Client>>();
 		_ = result.Should().NotBeNull();
 	}
 }

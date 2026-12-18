@@ -91,9 +91,23 @@ public class WirelessRfProfileCreateUpdateRequest
 	public bool? IsOutdoorDefault { get; set; }
 
 	/// <summary>
+	/// Undocumented - can't set currently
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "isMixedDefault")]
+	public bool? IsMixedDefault { get; set; }
+
+	/// <summary>
 	/// Flex radio settings.
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadWrite)]
 	[DataMember(Name = "flexRadios")]
 	public WirelessRfProfileFlexRadios? FlexRadios { get; set; }
+
+	/// <summary>
+	/// Gets the be
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadWrite)]
+	[DataMember(Name = "be")]
+	public WirelessRfProfileBe? Be { get; set; }
 }

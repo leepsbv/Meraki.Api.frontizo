@@ -1,5 +1,8 @@
 ﻿namespace Meraki.Api.Interfaces.Products.Wireless;
 
+/// <summary>
+/// I Wireless Latency Stats
+/// </summary>
 public interface IWirelessLatencyStats
 {
 	/// <summary>
@@ -15,17 +18,18 @@ public interface IWirelessLatencyStats
 	/// <param name="vlan">Filter results by VLAN (optional)</param>
 	/// <param name="apTag">Filter results by AP Tag (optional)</param>
 	/// <param name="fields">Partial selection: If present, this call will return only the selected fields of [\&quot;rawDistribution\&quot;, \&quot;avg\&quot;]. All fields will be returned by default. Selected fields must be entered as a comma separated string. (optional)</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/devices/{serial}/wireless/latencyStats")]
 	Task<NetworkDeviceLatencyStats> GetDeviceWirelessLatencyStatsAsync(
 		string serial,
-		string t0 = null!,
-		string t1 = null!,
+		string? t0 = null,
+		string? t1 = null,
 		double? timespan = null,
-		string band = null!,
+		string? band = null,
 		int? ssid = null,
 		int? vlan = null,
-		string apTag = null!,
-		string fields = null!,
+		string? apTag = null,
+		string? fields = null,
 		CancellationToken cancellationToken = default);
 
 	/// <summary>
@@ -41,16 +45,17 @@ public interface IWirelessLatencyStats
 	/// <param name="vlan">Filter results by VLAN (optional)</param>
 	/// <param name="apTag">Filter results by AP Tag (optional)</param>
 	/// <param name="fields">Partial selection: If present, this call will return only the selected fields of [\&quot;rawDistribution\&quot;, \&quot;avg\&quot;]. All fields will be returned by default. Selected fields must be entered as a comma separated string. (optional)</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/networks/{networkId}/wireless/latencyStats")]
 	Task<LatencyStats> GetNetworkWirelessLatencyStatsAsync(
 		string networkId,
-		string t0 = null!,
-		string t1 = null!,
+		string? t0 = null,
+		string? t1 = null,
 		double? timespan = null,
-		string band = null!,
+		string? band = null,
 		int? ssid = null,
 		int? vlan = null,
-		string apTag = null!,
-		string fields = null!,
+		string? apTag = null,
+		string? fields = null,
 		CancellationToken cancellationToken = default);
 }

@@ -1,4 +1,8 @@
-﻿namespace Meraki.Api.Extensions;
+namespace Meraki.Api.Extensions;
+
+/// <summary>
+/// Extension methods for IOrganizations Inventory Devices
+/// </summary>
 
 public static class IOrganizationsInventoryDevicesExtensions
 {
@@ -6,9 +10,19 @@ public static class IOrganizationsInventoryDevicesExtensions
 	/// Get all networks that the user has privileges on in an organization
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
+	/// <param name="organizationInventoryDevices"></param>
 	/// <param name="organizationId">The organization id</param>
 	/// <param name="usedState">Filter results by used or unused inventory. Accepted values are "used" or "unused".</param>
 	/// <param name="search">Search for devices in inventory based on serial number, mac address, or model.</param>
+	/// <param name="macs"></param>
+	/// <param name="networkIds"></param>
+	/// <param name="serials"></param>
+	/// <param name="models"></param>
+	/// <param name="orderNumbers"></param>
+	/// <param name="tags"></param>
+	/// <param name="tagsFilterType"></param>
+	/// <param name="productTypes"></param>
+	/// <param name="cancellationToken"></param>
 	public static Task<List<InventoryDevice>> GetOrganizationInventoryDevicesAllAsync(
 		this IOrganizationsInventoryDevices organizationInventoryDevices,
 		string organizationId,

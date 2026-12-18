@@ -31,6 +31,12 @@ public enum BonjourService
 	BitTorrent,
 
 	/// <summary>
+	/// Enum Chromecast for "Chromecast"
+	/// </summary>
+	[EnumMember(Value = "Chromecast")]
+	Chromecast,
+
+	/// <summary>
 	/// Enum FTP for "FTP"
 	/// </summary>
 	[EnumMember(Value = "FTP")]
@@ -70,5 +76,11 @@ public enum BonjourService
 	/// Enum SSH for "SSH"
 	/// </summary>
 	[EnumMember(Value = "SSH")]
-	SSH
+	SSH,
+
+	/// <summary>
+	/// Enum AppleScreenShare for "Apple screen share"
+	/// </summary>
+	[EnumMember(Value = "Apple screen share")]
+	AppleScreenShare
 }

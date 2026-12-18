@@ -1,5 +1,8 @@
-﻿namespace Meraki.Api.Interfaces.Products.Appliance;
+namespace Meraki.Api.Interfaces.Products.Appliance;
 
+/// <summary>
+/// I Appliance Uplink Statuses
+/// </summary>
 public interface IApplianceUplinkStatuses
 {
 	/// <summary>
@@ -13,6 +16,7 @@ public interface IApplianceUplinkStatuses
 	/// <param name="networkIds">A list of network IDs. The returned devices will be filtered to only include these networks.</param>
 	/// <param name="serials">A list of serial numbers. The returned devices will be filtered to only include these serials.</param>
 	/// <param name="iccids">A list of ICCIDs. The returned devices will be filtered to only include these ICCIDs.</param>
+	/// <param name="cancellationToken"></param>
 	[Get("/organizations/{organizationId}/appliance/uplink/statuses")]
 	Task<List<UplinkStatusAppliance>> GetOrganizationApplianceUplinkStatusesAsync(
 		string organizationId,

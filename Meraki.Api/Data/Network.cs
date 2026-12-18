@@ -6,6 +6,9 @@
 [DataContract]
 public class Network : NetworkOrConfigurationTemplate
 {
+	/// <summary>
+	/// Specifies the maximum allowed length, in characters, for a name value.
+	/// </summary>
 	public const int MaxNameLength = 38;
 
 	/// <summary>
@@ -69,4 +72,18 @@ public class Network : NetworkOrConfigurationTemplate
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "isVirtual")]
 	public bool? IsVirtual { get; set; }
+
+	/// <summary>
+	/// Additional details about the network - always observed to be null
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "details")]
+	public object? Details { get; set; }
+
+	/// <summary>
+	/// The product edition of the network (e.g., "sdwan"). Undocumented property.
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "productEdition")]
+	public string? ProductEdition { get; set; }
 }

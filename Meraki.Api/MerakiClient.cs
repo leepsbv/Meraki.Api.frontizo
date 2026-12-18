@@ -1,18 +1,20 @@
-﻿using Meraki.Api.Extensions;
+using Meraki.Api.Extensions;
 using Meraki.Api.Sections.General.LiveTools;
 using Meraki.Api.Sections.Products.Licensing;
+using Meraki.Api.Sections.SecureConnect;
+using Meraki.Api.Workflows;
 
 namespace Meraki.Api;
 
 /// <summary>
 /// A Meraki Dashboard API client. This is your starting point for all API operations.
 /// Example usage:
-/// 
+///
 /// ```csharp
 /// using Meraki.Api;
 /// using System;
 /// using System.Threading.Tasks;
-/// 
+///
 /// namespace My.Project;
 /// public static class Program
 /// {
@@ -25,20 +27,20 @@ namespace Meraki.Api;
 ///                 UserAgent = "YourProductName/YourProductVersion YourCompanyName"
 ///             }
 ///         );
-/// 
+///
 ///         var organizations = await merakiClient
 ///             .Organizations
 ///             .GetOrganizationsAsync()
 ///             .ConfigureAwait(false);
-/// 
+///
 ///         var firstOrganization = organizations[0];
-/// 
+///
 ///         var devices = await merakiClient
 ///             .Organizations
 ///             .Devices
 ///             .GetOrganizationDevicesAsync(firstOrganization.Id)
 ///             .ConfigureAwait(false);
-/// 
+///
 ///         Console.WriteLine("Devices:");
 ///         foreach (var device in devices)
 ///         {
@@ -52,12 +54,24 @@ public partial class MerakiClient : IDisposable
 {
 	private readonly MerakiClientOptions _options;
 	private readonly ILogger _logger;
-	private readonly HttpClient _httpClient;
+	private readonly HttpClient _coreHttpClient;
+	private readonly HttpClient _workflowsHttpClient;
+	private readonly HttpClient _secureConnectHttpClient;
 	private readonly AuthenticatedBackingOffHttpClientHandler _httpClientHandler;
 
+	/// <summary>
+	/// Gets the URI of the last API request made by this client
+	/// </summary>
 	public string LastRequestUri => _httpClientHandler.LastRequestUri;
 
+	/// <summary>
+	/// Gets statistics about API requests made by this client
+	/// </summary>
 	public MerakiClientStatistics Statistics => _httpClientHandler.Statistics;
+
+	/// <summary>
+	/// Gets the api client version
+	/// </summary>
 
 	public string ApiClientVersion { get; private set; }
 
@@ -76,11 +90,31 @@ public partial class MerakiClient : IDisposable
 		var merakiDomain = options.ApiRegion.GetMerakiApiDomain()
 			?? throw new ArgumentOutOfRangeException($"Unsupported API Region {options.ApiRegion}");
 
-		_httpClient = new HttpClient(_httpClientHandler)
+		// Set up the core HttpClient, this is used to communicate with most of the API
+		_coreHttpClient = new HttpClient(_httpClientHandler)
 		{
-			BaseAddress = new Uri($"https://{options.ApiNode ?? "api"}.{merakiDomain}/api/v1"),
+			BaseAddress = new Uri($"https://api.{merakiDomain}/api/v1"),
 			Timeout = TimeSpan.FromSeconds(options.HttpClientTimeoutSeconds)
 		};
+
+		// Set up the SecureConnect HttpClient
+		_secureConnectHttpClient = new HttpClient(_httpClientHandler)
+		{
+			BaseAddress = new Uri($"https://api.{merakiDomain}/api/secureConnect/v1"),
+			Timeout = TimeSpan.FromSeconds(options.HttpClientTimeoutSeconds)
+		};
+
+		// Cisco Workflows is a separate, organization-scoped API surface. The generated client
+		// supplies the organization ID in every route; this base address supplies the dedicated
+		// /api/automate prefix. The shared handler selects Bearer authentication for these paths.
+		_workflowsHttpClient = new HttpClient(_httpClientHandler)
+		{
+			BaseAddress = new Uri($"https://api.{merakiDomain}/api/automate/organizations/"),
+			Timeout = TimeSpan.FromSeconds(options.HttpClientTimeoutSeconds)
+		};
+
+		Workflows = new MerakiWorkflowsApiClient(_workflowsHttpClient);
+
 		_refitSettings = new RefitSettings
 		{
 			ContentSerializer = new CustomNewtonsoftJsonContentSerializer(_options, _logger),
@@ -109,7 +143,26 @@ public partial class MerakiClient : IDisposable
 				Acls = RefitFor(Organizations.AdaptivePolicy.Acls),
 				Settings = RefitFor(Organizations.AdaptivePolicy.Settings)
 			},
+			Api = new()
+			{
+				Push = new()
+				{
+					Topics = RefitFor(Organizations.Api.Push.Topics),
+					Receivers = new()
+					{
+						Profiles = RefitFor(Organizations.Api.Push.Receivers.Profiles)
+					},
+					Profiles = RefitFor(Organizations.Api.Push.Profiles)
+				}
+			},
 			ApiRequests = RefitFor(Organizations.ApiRequests),
+			Appliance = new()
+			{
+				Uplinks = new()
+				{
+					Usage = RefitFor(Organizations.Appliance.Uplinks.Usage)
+				}
+			},
 			ApplianceSecurityEvents = RefitFor(Organizations.ApplianceSecurityEvents),
 			AssuranceAlerts = RefitFor(Organizations.AssuranceAlerts),
 			BrandingPolicies = new()
@@ -117,10 +170,62 @@ public partial class MerakiClient : IDisposable
 				BrandingPolicies = RefitFor(Organizations.BrandingPolicies.BrandingPolicies),
 				Priorities = RefitFor(Organizations.BrandingPolicies.Priorities)
 			},
-			Clients = RefitFor(Organizations.Clients),
+			Clients = new()
+			{
+				Clients = RefitFor(Organizations.Clients.Clients),
+				BandwidthUsageHistory = RefitFor(Organizations.Clients.BandwidthUsageHistory),
+				Overview = RefitFor(Organizations.Clients.Overview),
+			},
 			ConfigurationChanges = RefitFor(Organizations.ConfigurationChanges),
-			ConfigTemplates = RefitFor(Organizations.ConfigTemplates),
-			Devices = RefitFor(Organizations.Devices),
+			ConfigTemplates = new()
+			{
+				ConfigTemplates = RefitFor(Organizations.ConfigTemplates.ConfigTemplates),
+				Switch = new()
+				{
+					Profiles = new()
+					{
+						Ports = new()
+						{
+							Mirrors = RefitFor(Organizations.ConfigTemplates.Switch.Profiles.Ports.Mirrors)
+						}
+					}
+				}
+			},
+			Devices = new()
+			{
+				Devices = RefitFor(Organizations.Devices.Devices),
+				Controller = RefitFor(Organizations.Devices.Controller),
+				PacketCapture = RefitFor(Organizations.Devices.PacketCapture),
+				Power = RefitFor(Organizations.Devices.Power),
+				PowerModules = new()
+				{
+					Statuses = RefitFor(Organizations.Devices.PowerModules.Statuses)
+				},
+				SignalQuality = RefitFor(Organizations.Devices.SignalQuality),
+				System = new()
+				{
+					System = RefitFor(Organizations.Devices.System.System),
+					Memory = new()
+					{
+						Usage = new()
+						{
+							History = RefitFor(Organizations.Devices.System.Memory.Usage.History),
+						}
+					}
+				},
+				Syslog = new()
+				{
+					Servers = new()
+					{
+						Roles = RefitFor(Organizations.Devices.Syslog.Servers.Roles),
+					}
+				},
+				Uplinks = new()
+				{
+					Addresses = RefitFor(Organizations.Devices.Uplinks.Addresses),
+				},
+				WirelessControllers = RefitFor(Organizations.Devices.WirelessControllers)
+			},
 			EarlyAccess = new()
 			{
 				Features = RefitFor(Organizations.EarlyAccess.Features)
@@ -138,11 +243,24 @@ public partial class MerakiClient : IDisposable
 				Idp = RefitFor(Organizations.Saml.Idp)
 			},
 			SamlRoles = RefitFor(Organizations.SamlRoles),
+			SecureConnect = new()
+			{
+				PrivateApplicationGroups = RefitFor(Organizations.SecureConnect.PrivateApplicationGroups),
+				PrivateApplications = RefitFor(Organizations.SecureConnect.PrivateApplications),
+				PrivateResourceGroups = RefitFor(Organizations.SecureConnect.PrivateResourceGroups),
+				PrivateResources = RefitFor(Organizations.SecureConnect.PrivateResources),
+				PublicApplications = RefitFor(Organizations.SecureConnect.PublicApplications),
+				Regions = RefitFor(Organizations.SecureConnect.Regions),
+				RemoteAccessLog = RefitFor(Organizations.SecureConnect.RemoteAccessLog),
+				RemoteAccessLogsExports = RefitFor(Organizations.SecureConnect.RemoteAccessLogsExports),
+				Sites = RefitFor(Organizations.SecureConnect.Sites)
+			},
 			Snmp = RefitFor(Organizations.Snmp),
 			Splash = RefitFor(Organizations.Splash),
 			Summary = new()
 			{
-				Top = RefitFor(Organizations.Summary.Top)
+				Top = RefitFor(Organizations.Summary.Top),
+				SwitchPower = RefitFor(Organizations.Summary.SwitchPower)
 			},
 			Switches = RefitFor(Organizations.Switches),
 			SwitchPortsOverview = RefitFor(Organizations.SwitchPortsOverview),
@@ -153,6 +271,15 @@ public partial class MerakiClient : IDisposable
 				Logs = RefitFor(Organizations.Webhooks.Logs),
 				PayloadTemplates = RefitFor(Organizations.Webhooks.PayloadTemplates),
 				HttpServers = RefitFor(Organizations.Webhooks.HttpServers)
+			},
+			Wireless = new()
+			{
+				Devices = new()
+				{
+					ChannelUtilization = RefitFor(Organizations.Wireless.Devices.ChannelUtilization),
+					Latency = RefitFor(Organizations.Wireless.Devices.Latency),
+					PacketLoss = RefitFor(Organizations.Wireless.Devices.PacketLoss)
+				}
 			}
 		};
 
@@ -251,9 +378,9 @@ public partial class MerakiClient : IDisposable
 			},
 			Settings = RefitFor(Appliance.Settings),
 			SingleLan = RefitFor(Appliance.SingleLan),
-			Dhpc = new()
+			Dhcp = new()
 			{
-				Subnets = RefitFor(Appliance.Dhpc.Subnets)
+				Subnets = RefitFor(Appliance.Dhcp.Subnets)
 			},
 			DnsLocalProfiles = RefitFor(Appliance.DnsLocalProfiles),
 			Firewall = new()
@@ -354,6 +481,22 @@ public partial class MerakiClient : IDisposable
 			}
 		};
 
+		SecureConnect = new()
+		{
+			Deployments = new()
+			{
+				//DataCenter = RefitSecureConnectFor(SecureConnect.Deployments.DataCenter),
+				NetworkDevices = RefitSecureConnectFor(SecureConnect.Deployments.NetworkDevices),
+				OrganizationTunnel = RefitSecureConnectFor(SecureConnect.Deployments.OrganizationTunnel),
+				//Policy = RefitSecureConnectFor(SecureConnect.Deployments.Policy)
+			},
+			Policies = new()
+			{
+				DestinationLists = RefitSecureConnectFor(SecureConnect.Policies.DestinationLists),
+				Destinations = RefitSecureConnectFor(SecureConnect.Policies.Destinations)
+			}
+		};
+
 		Switch = new()
 		{
 			AccessControlLists = RefitFor(Switch.AccessControlLists),
@@ -407,9 +550,11 @@ public partial class MerakiClient : IDisposable
 			{
 				ConnectionStats = RefitFor(Wireless.Devices.ConnectionStats),
 				LatencyStats = RefitFor(Wireless.Devices.LatencyStats),
-				OrganizationEthernetStatuses = RefitFor(Wireless.Devices.OrganizationEthernetStatuses)
+				OrganizationEthernetStatuses = RefitFor(Wireless.Devices.OrganizationEthernetStatuses),
+				PacketLoss = RefitFor(Wireless.Devices.PacketLoss),
 			},
 			ConnectionStats = RefitFor(Wireless.ConnectionStats),
+			DataRateHistory = RefitFor(Wireless.DataRateHistory),
 			EthernetPortsProfile = RefitFor(Wireless.EthernetPortsProfile),
 			FailedConnections = RefitFor(Wireless.FailedConnections),
 			LatencyHistory = RefitFor(Wireless.LatencyHistory),
@@ -417,7 +562,8 @@ public partial class MerakiClient : IDisposable
 			MeshStatuses = RefitFor(Wireless.MeshStatuses),
 			Radio = new()
 			{
-				Settings = RefitFor(Wireless.Radio.Settings)
+				Settings = RefitFor(Wireless.Radio.Settings),
+				RfHealth = RefitFor(Wireless.Radio.RfHealth)
 			},
 			RfProfiles = RefitFor(Wireless.RfProfiles),
 			Settings = RefitFor(Wireless.Settings),
@@ -453,7 +599,11 @@ public partial class MerakiClient : IDisposable
 
 		Licensing = new()
 		{
-			Subscriptions = RefitFor(Licensing.Subscriptions)
+			Subscriptions = new()
+			{
+				Subscriptions = RefitFor(Licensing.Subscriptions.Subscriptions),
+				Entitlements = RefitFor(Licensing.Subscriptions.Entitlements)
+			}
 		};
 
 		LiveTools = new()
@@ -514,34 +664,107 @@ public partial class MerakiClient : IDisposable
 		};
 	}
 
-	private T RefitFor<T>(T _)
-		=> RestService.For<T>(_httpClient, _refitSettings);
+	private T RefitFor<T>(T _) =>
+		typeof(T).IsInterface
+			? RestService.For<T>(_coreHttpClient, _refitSettings)
+			: throw new ArgumentException($"Type {typeof(T).Name} must be an interface", nameof(_));
+
+	private T RefitSecureConnectFor<T>(T _)
+	=> RestService.For<T>(_secureConnectHttpClient, _refitSettings);
 
 	private readonly RefitSettings _refitSettings;
 
+	/// <summary>
+	/// Gets the appliance
+	/// </summary>
+
 	public ApplianceSection Appliance { get; } = new();
+
+	/// <summary>
+	/// Generate a snapshot of what the camera sees at the specified time and return a link to that image.
+	/// </summary>
 
 	public CameraSection Camera { get; } = new();
 
+	/// <summary>
+	/// Gets the cellular gateway
+	/// </summary>
+
 	public CellularGatewaySection CellularGateway { get; } = new();
+
+	/// <summary>
+	/// Return a single device
+	/// </summary>
 
 	public DevicesSection Devices { get; } = new();
 
+	/// <summary>
+	/// Gets the insight
+	/// </summary>
+
 	public InsightSection Insight { get; } = new();
+
+	/// <summary>
+	/// Gets the licensing
+	/// </summary>
 
 	public LicensingSection Licensing { get; } = new();
 
+	/// <summary>
+	/// Gets the live tools
+	/// </summary>
+
 	public LiveToolsSection LiveTools { get; } = new();
+
+	/// <summary>
+	/// Return a network
+	/// </summary>
 
 	public NetworksSection Networks { get; } = new();
 
+	/// <summary>
+	/// List the organizations that the user has privileges on
+	/// </summary>
+
 	public OrganizationsSection Organizations { get; } = new();
+
+	/// <summary>
+	/// Gets the sensor
+	/// </summary>
 
 	public SensorSection Sensor { get; } = new();
 
+	/// <summary>
+	/// Gets the sm
+	/// </summary>
+
 	public SmSection Sm { get; } = new();
 
+	/// <summary>
+	/// Gets the secure connect
+	/// </summary>
+
+	public SecureConnectSection SecureConnect { get; } = new();
+
+	/// <summary>
+	/// Gets the typed Cisco Workflows Automation API client.
+	/// </summary>
+	/// <remarks>
+	/// Workflows operations require full access to the organization and Bearer authentication.
+	/// The client covers the complete Cisco Workflows OpenAPI specification, including workflows,
+	/// instances, targets, variables, schedules, rules, triggers, tables, and Exchange operations.
+	/// </remarks>
+	public IMerakiWorkflowsApiClient Workflows { get; }
+
+	/// <summary>
+	/// Gets the switch
+	/// </summary>
+
 	public SwitchSection Switch { get; } = new();
+
+	/// <summary>
+	/// Gets the wireless
+	/// </summary>
 
 	public WirelessSection Wireless { get; } = new();
 
@@ -549,6 +772,10 @@ public partial class MerakiClient : IDisposable
 	/// Used to find out whether the client has the ReadOnly option set
 	/// </summary>
 	public bool IsReadOnly => _options.ReadOnly;
+
+	/// <summary>
+	/// Gets the last response headers
+	/// </summary>
 
 	public HttpResponseHeaders? LastResponseHeaders { get; set; }
 
@@ -561,16 +788,20 @@ public partial class MerakiClient : IDisposable
 	#region IDisposable Support
 	private bool _disposedValue; // To detect redundant calls
 
+	/// <summary>
+	/// Releases the unmanaged resources used by the MerakiClient and optionally releases the managed resources
+	/// </summary>
+	/// <param name="disposing">true to release both managed and unmanaged resources; false to release only unmanaged resources</param>
 	protected virtual void Dispose(bool disposing)
 	{
 		if (!_disposedValue)
 		{
 			if (disposing)
 			{
-				_logger.LogTrace("{Message}", Resources.Disposing);
-				_httpClient.Dispose();
+				_coreHttpClient.Dispose();
+				_workflowsHttpClient.Dispose();
+				_secureConnectHttpClient.Dispose();
 				_httpClientHandler.Dispose();
-				_logger.LogTrace("{Message}", Resources.Disposed);
 			}
 
 			_disposedValue = true;
@@ -578,6 +809,9 @@ public partial class MerakiClient : IDisposable
 	}
 
 	// This code added to correctly implement the disposable pattern.
+	/// <summary>
+	/// Dispose
+	/// </summary>
 	public void Dispose()
 	{
 		// Do not change this code. Put cleanup code in Dispose(bool disposing) above.

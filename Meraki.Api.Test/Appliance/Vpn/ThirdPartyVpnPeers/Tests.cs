@@ -9,8 +9,10 @@ public class Tests(ITestOutputHelper iTestOutputHelper) : MerakiClientTest(iTest
 			.Appliance
 			.Vpn
 			.ThirdPartyVpnPeers
-			.GetOrganizationApplianceVpnThirdPartyVPNPeersAsync(Configuration.TestOrganizationId);
-		_ = result.Should().BeOfType<Data.ThirdPartyVpnPeers>();
+			.GetOrganizationApplianceVpnThirdPartyVPNPeersAsync(
+				Configuration.TestOrganizationId,
+				cancellationToken: CancellationToken);
+		_ = result.Should().BeOfType<global::Meraki.Api.Data.ThirdPartyVpnPeers>();
 		_ = result.Should().NotBeNull();
 	}
 }

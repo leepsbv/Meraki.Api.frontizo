@@ -1,5 +1,8 @@
-﻿namespace Meraki.Api.Data;
+namespace Meraki.Api.Data;
 
+/// <summary>
+/// Organization Assurance Alerts Overview Historical Item
+/// </summary>
 [DataContract]
 public class OrganizationAssuranceAlertsOverviewHistoricalItem
 {
@@ -22,5 +25,5 @@ public class OrganizationAssuranceAlertsOverviewHistoricalItem
 	/// </summary>
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "byAlertType")]
-	public List<OrganizationAssuranceAlertsOverviewHistoricalItemByAlertType> byAlertType { get; set; } = [];
+	public List<OrganizationAssuranceAlertsOverviewHistoricalItemByAlertType> ByAlertType { get; set; } = [];
 }

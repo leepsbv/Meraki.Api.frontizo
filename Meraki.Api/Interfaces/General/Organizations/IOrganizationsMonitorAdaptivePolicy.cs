@@ -1,5 +1,8 @@
-﻿namespace Meraki.Api.Interfaces.General.Organizations;
+namespace Meraki.Api.Interfaces.General.Organizations;
 
+/// <summary>
+/// I Organization Monitor Adaptive Policy
+/// </summary>
 public interface IOrganizationMonitorAdaptivePolicy
 {
 	/// <summary>
@@ -7,6 +10,7 @@ public interface IOrganizationMonitorAdaptivePolicy
 	/// </summary>
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="organizationId">The organization id</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("getOrganizationAdaptivePolicyOverview")]
 	[Get("/organizations/{organizationId}/adaptivePolicy/overview")]
 	Task<OrganizationAdaptivePolicyOverview> GetOrganizationAdaptivePolicyOverviewAsync(

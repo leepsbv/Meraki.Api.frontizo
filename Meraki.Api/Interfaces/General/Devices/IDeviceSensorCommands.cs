@@ -1,4 +1,7 @@
-﻿namespace Meraki.Api.Interfaces.General.Devices;
+namespace Meraki.Api.Interfaces.General.Devices;
+/// <summary>
+/// I Device Sensor Commands
+/// </summary>
 public interface IDeviceSensorCommands
 {
 	/// <summary>
@@ -58,6 +61,7 @@ public interface IDeviceSensorCommands
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="serial">The serial number</param>
 	/// <param name="createDeviceSensorCommand">Body</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("createDeviceSensorCommand")]
 	[Post("/devices/{serial}/sensor/commands")]
 	Task<SensorCommand> CreateDeviceSensorCommandAsync(

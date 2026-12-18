@@ -1,9 +1,12 @@
 // this a modified version of this SO-answer: https://stackoverflow.com/a/45505097/14072498
+using Newtonsoft.Json.Linq;
+
+#pragma warning disable CA1050 // Preserve the public converter type name for existing consumers.
 public class EmptyArrayOrDictionaryConverter : JsonConverter
 {
 	public override bool CanConvert(Type objectType) => objectType.IsAssignableFrom(typeof(Dictionary<string, object>));
 
-	public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+	public override object? ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
 	{
 		var token = JToken.Load(reader);
 		return token.Type switch
@@ -14,5 +17,6 @@ public class EmptyArrayOrDictionaryConverter : JsonConverter
 		};
 	}
 
-	public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer) => serializer.Serialize(writer, value);
+	public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer) => serializer.Serialize(writer, value);
 }
+#pragma warning restore CA1050

@@ -49,6 +49,27 @@ public class SsidUpdateRequest
 	public int? RadiusAccountingInterimInterval { get; set; }
 
 	/// <summary>
+	/// Whether RADIUS accounting device profiling is enabled
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "radiusAccountingDeviceProfiling")]
+	public SsidRadiusAccountingDeviceProfiling? RadiusAccountingDeviceProfiling { get; set; }
+
+	/// <summary>
+	/// The delay in seconds before RADIUS accounting starts after client authentication
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "radiusAccountingStartDelay")]
+	public int? RadiusAccountingStartDelay { get; set; }
+
+	/// <summary>
+	/// Whether or not RADIUS accounting should send updates on client events such as association and roaming
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "radiusAccountingUpdateOnEvent")]
+	public bool? RadiusAccountingUpdateOnEvent { get; set; }
+
+	/// <summary>
 	/// VLAN ID of the RADIUS Guest VLAN. This param is only valid if the authMode is 'open-with-radius' and addressing mode is not set to 'isolated' or 'nat' mode
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadUpdate)]
@@ -75,6 +96,13 @@ public class SsidUpdateRequest
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "vlanId")]
 	public int? VlanId { get; set; }
+
+	/// <summary>
+	/// Adaptive policy group ID this SSID is assigned to.
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "adaptivePolicyGroupId")]
+	public string? AdaptivePolicyGroupId { get; set; }
 
 	/// <summary>
 	/// The association control method for the SSID ('open', 'psk', 'open-with-radius', '8021x-meraki', '8021x-radius', '8021x-google', '8021x-localradius', 'ipsk-with-radius' or 'ipsk-without-radius')
@@ -385,6 +413,13 @@ public class SsidUpdateRequest
 	public Ldap? Ldap { get; set; }
 
 	/// <summary>
+	/// The current configuration for Local Authentication Fallback. Enables the Access Point (AP) to store client authentication data for a specified duration that can be adjusted as needed.
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "localAuthFallback")]
+	public SsidUpdateRequestLocalAuthFallback? LocalAuthFallback { get; set; }
+
+	/// <summary>
 	/// The current setting for Local Authentication, a built-in RADIUS server on the access point. Only valid if authMode is '8021x-localradius'.
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadUpdate)]
@@ -453,4 +488,18 @@ public class SsidUpdateRequest
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "namedVlans")]
 	public SsidNamedVlans? NamedVlans { get; set; }
+
+	/// <summary>
+	/// Undocumented
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "wifiPersonalNetworkEnabled")]
+	public object? WifiPersonalNetworkEnabled { get; set; }
+
+	/// <summary>
+	/// Gets the radius data carrier detect
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "radiusDataCarrierDetect")]
+	public SsidRadiusDataCarrierDetect? RadiusDataCarrierDetect { get; set; }
 }

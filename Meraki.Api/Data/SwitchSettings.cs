@@ -40,4 +40,39 @@ public class SwitchSettings
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "macBlocklist")]
 	public MacBlockListSettings? MacBlockList { get; set; }
+
+	/// <summary>
+	/// Enable port channel fallback on Catalyst MS switches.
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "portChannelFallback")]
+	public bool? PortChannelFallback { get; set; }
+
+	/// <summary>
+	/// Undocumented uacSettings
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "uacSettings")]
+	public SwitchSettingsUacSettings? UacSettings { get; set; }
+
+	/// <summary>
+	/// Undocumented uacAutomaticFailback
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "uacAutomaticFailback")]
+	public SwitchSettingsUacAutomaticFailback? UacAutomaticFailback { get; set; }
+
+	/// <summary>
+	/// Gets the uac candidate uplink
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "uacCandidateUplink")]
+	public SwitchSettingsUacCandidateUplink? UacCandidateUplink { get; set; }
+
+	/// <summary>
+	/// Uplink selection settings - Undocumented added 2025-10-21
+	/// </summary>
+	[ApiAccess(ApiAccess.ReadUpdate)]
+	[DataMember(Name = "uplinkSelection")]
+	public SwitchSettingsUplinkSelection? UplinkSelection { get; set; }
 }

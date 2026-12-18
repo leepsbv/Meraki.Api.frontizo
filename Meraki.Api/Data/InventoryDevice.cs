@@ -36,6 +36,13 @@ public class InventoryDevice
 	public string? Model { get; set; }
 
 	/// <summary>
+	/// SKU
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "sku")]
+	public string? Sku { get; set; }
+
+	/// <summary>
 	/// Network ID
 	/// </summary>
 	[ApiForeignKey(typeof(Network))]
@@ -98,4 +105,39 @@ public class InventoryDevice
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "details")]
 	public List<DeviceDetail>? Details { get; set; }
+
+	/// <summary>
+	/// Born As
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "bornAs")]
+	public string? BornAs { get; set; }
+
+	/// <summary>
+	/// End of life status - Undocumented added 2025-10-21
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "eoxStatus")]
+	public string? EoxStatus { get; set; }
+
+	/// <summary>
+	/// End of sale date - Undocumented added 2025-10-21
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "endOfSaleAt")]
+	public DateTime? EndOfSaleAt { get; set; }
+
+	/// <summary>
+	/// End of support date - Undocumented added 2025-10-21
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "endOfSupportAt")]
+	public DateTime? EndOfSupportAt { get; set; }
+
+	/// <summary>
+	/// End of life (EOX) information - Undocumented property
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "eox")]
+	public Eox? Eox { get; set; }
 }

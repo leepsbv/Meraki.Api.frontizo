@@ -16,9 +16,10 @@ public class MerakiClientOptions
 
 	/// <summary>
 	/// The API Node (e.g. "n72").
-	/// This is optional, but highly recommended as directly addressing the correct instance will reduce propagation delays.
-	/// If this is NOT provided, you may experience 404 errors when accessing recently-added objects.
+	/// Shard-direct API access will cease to work in September 2025, so this property CANNOT be used.
+	/// This is a breaking change.
 	/// </summary>
+	[Obsolete("Shard-direct API access will cease to work in September 2025.  This is a breaking change.  Do not use this property.", true)]
 	public string? ApiNode { get; set; }
 
 	/// <summary>
@@ -29,14 +30,23 @@ public class MerakiClientOptions
 	public string? UserAgent { get; set; }
 
 	/// <summary>
-	/// The API key
+	/// The API key.
+	/// Either ApiKey or AccessToken must be set, but not both.
 	/// </summary>
 	public string ApiKey { get; set; } = string.Empty;
 
 	/// <summary>
-	/// Allow overriding the HttpClient Timeout - defaults to 300 seconds
+	/// The OAuth access token for Bearer authentication.
+	/// Either ApiKey or AccessToken must be set, but not both.
+	/// When set, this will be used for authentication instead of the API key.
+	/// The token is passed as "Authorization: Bearer {AccessToken}".
 	/// </summary>
-	public int HttpClientTimeoutSeconds { get; set; } = 300;
+	public string? AccessToken { get; set; }
+
+	/// <summary>
+	/// Allow overriding the HttpClient Timeout - defaults to 600 seconds
+	/// </summary>
+	public int HttpClientTimeoutSeconds { get; set; } = 600;
 
 	/// <summary>
 	/// When a 429 HttpStatus code is sent, the back-off duration doubles on each attempt.
@@ -54,7 +64,7 @@ public class MerakiClientOptions
 	/// <summary>
 	/// When retrying
 	/// </summary>
-	public int MaxAttemptCount { get; set; } = 5;
+	public int MaxAttemptCount { get; set; } = 500;
 
 	/// <summary>
 	/// When true, only GETs are permitted
@@ -82,24 +92,41 @@ public class MerakiClientOptions
 	/// </summary>
 	public Action<Type, JsonSerializationException, string>? JsonMissingMemberAction { get; set; }
 
+	/// <summary>
+	/// The inner HttpClient timeout in seconds.  This is used to set the Timeout on the inner HttpClient used to make requests.
+	/// Increase this if you are making requests that take a long time to complete.
+	/// </summary>
+	public double HttpClientInnerTimeoutSeconds { get; set; } = 25;
+
+	/// <summary>
+	/// Validates the configuration
+	/// </summary>
+	/// <exception cref="ConfigurationException"></exception>
 	public void Validate()
 	{
-		// ApiNode
-		if (ApiNode != null && string.IsNullOrWhiteSpace(ApiNode))
+		// Authentication - either ApiKey or AccessToken must be set, but not both
+		var hasApiKey = !string.IsNullOrWhiteSpace(ApiKey);
+		var hasAccessToken = !string.IsNullOrWhiteSpace(AccessToken);
+
+		if (!hasApiKey && !hasAccessToken)
 		{
-			throw new ConfigurationException($"Missing {nameof(ApiNode)}.  If not required, set {nameof(ApiNode)} to null.");
+			throw new ConfigurationException($"Either {nameof(ApiKey)} or {nameof(AccessToken)} must be set.");
 		}
 
-		// ApiKey
-		if (string.IsNullOrWhiteSpace(ApiKey))
+		if (hasApiKey && hasAccessToken)
 		{
-			throw new ConfigurationException($"Missing {nameof(ApiKey)}.");
+			throw new ConfigurationException($"Only one of {nameof(ApiKey)} or {nameof(AccessToken)} can be set, not both.");
 		}
 
 		// MaxBackoffDelay
 		if (MaxBackOffDelaySeconds < 0)
 		{
 			throw new ConfigurationException($"{nameof(MaxBackOffDelaySeconds)} should not be less than zero.");
+		}
+
+		if (HttpClientInnerTimeoutSeconds < 0)
+		{
+			throw new ConfigurationException($"{nameof(HttpClientInnerTimeoutSeconds)} should not be less than zero.");
 		}
 	}
 }

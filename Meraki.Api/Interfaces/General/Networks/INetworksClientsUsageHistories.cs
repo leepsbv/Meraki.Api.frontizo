@@ -1,5 +1,8 @@
 ﻿namespace Meraki.Api.Interfaces.General.Networks;
 
+/// <summary>
+/// I Networks Clients Usage Histories
+/// </summary>
 public interface INetworksClientsUsageHistories
 {
 	/// <summary>
@@ -15,17 +18,18 @@ public interface INetworksClientsUsageHistories
 	/// <param name="t0">The beginning of the timespan for the data. The maximum lookback period is 31 days from today.</param>
 	/// <param name="t1">The end of the timespan for the data. t1 can be a maximum of 31 days after t0.</param>
 	/// <param name="timespan">The timespan for which the information will be fetched. If specifying timespan, do not specify parameters t0 and t1. The value must be in seconds and be less than or equal to 31 days. The default is 1 day.</param>
+	/// <param name="cancellationToken"></param>
 	[ApiOperationId("getNetworkClientsUsageHistories")]
 	[Get("/networks/{networkId}/clients/usageHistories")]
 	Task<List<ClientApplicationHistory>> GetNetworkClientsUsageHistoriesAsync(
 		string networkId,
-		string clients = null!,
+		string? clients = null,
 		int? ssidNumber = null,
 		int? perPage = 1000,
-		string startingAfter = null!,
-		string endingBefore = null!,
-		string t0 = null!,
-		string t1 = null!,
+		string? startingAfter = null,
+		string? endingBefore = null,
+		string? t0 = null,
+		string? t1 = null,
 		double? timespan = null,
 		CancellationToken cancellationToken = default);
 }
