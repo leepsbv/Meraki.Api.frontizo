@@ -2,6 +2,43 @@
 
 public static class IOrganizationsDevicesExtensions
 {
+	/// <summary>List device availability across all pages.</summary>
+	/// <param name="organizationDevices">Organization device client.</param>
+	/// <param name="organizationId">Organization identifier.</param>
+	/// <param name="networkIds">Networks to include.</param>
+	/// <param name="serials">Device serials to include.</param>
+	/// <param name="statuses">Availability states to include.</param>
+	/// <param name="productTypes">Product types to include.</param>
+	/// <param name="tags">Device tags to match.</param>
+	/// <param name="tagsFilterType">Whether to match any or all tags.</param>
+	/// <param name="cancellationToken">Cancels the request.</param>
+	public static Task<List<OrganizationDeviceAvailability>> GetOrganizationDevicesAvailabilitiesAllAsync(
+		this IOrganizationsDevices organizationDevices,
+		string organizationId,
+		List<string>? networkIds = null,
+		List<string>? serials = null,
+		List<string>? statuses = null,
+		List<string>? productTypes = null,
+		List<string>? tags = null,
+		string? tagsFilterType = null,
+		CancellationToken cancellationToken = default)
+		=> MerakiClient.GetAllAsync(
+				(startingAfter, endingBefore, cancellationToken)
+				=> organizationDevices.GetDevicesAvailabilitiesApiResponseAsync(
+						organizationId,
+						startingAfter,
+						endingBefore,
+						networkIds,
+						serials,
+						statuses,
+						productTypes,
+						tags,
+						tagsFilterType,
+						cancellationToken
+					),
+					cancellationToken
+			);
+
 	/// <summary>
 	/// List the status of every Meraki device in the organization
 	/// </summary>

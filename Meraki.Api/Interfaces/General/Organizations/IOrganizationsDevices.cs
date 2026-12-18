@@ -2,6 +2,46 @@
 
 public interface IOrganizationsDevices
 {
+	/// <summary>List device availability for a single page.</summary>
+	/// <param name="organizationId">Organization identifier.</param>
+	/// <param name="perPage">Maximum number of results per page.</param>
+	/// <param name="startingAfter">Forward cursor from the Link header.</param>
+	/// <param name="endingBefore">Backward cursor from the Link header.</param>
+	/// <param name="networkIds">Networks to include.</param>
+	/// <param name="serials">Device serials to include.</param>
+	/// <param name="statuses">Availability states to include.</param>
+	/// <param name="productTypes">Product types to include.</param>
+	/// <param name="tags">Device tags to match.</param>
+	/// <param name="tagsFilterType">Whether to match any or all tags.</param>
+	/// <param name="cancellationToken">Cancels the request.</param>
+	[Get("/organizations/{organizationId}/devices/availabilities")]
+	Task<List<OrganizationDeviceAvailability>> GetOrganizationDevicesAvailabilitiesAsync(
+		string organizationId,
+		int? perPage = 1000,
+		string? startingAfter = null,
+		string? endingBefore = null,
+		[AliasAs("networkIds[]")] List<string>? networkIds = null,
+		[AliasAs("serials[]")] List<string>? serials = null,
+		[AliasAs("statuses[]")] List<string>? statuses = null,
+		[AliasAs("productTypes[]")] List<string>? productTypes = null,
+		[AliasAs("tags[]")] List<string>? tags = null,
+		string? tagsFilterType = null,
+		CancellationToken cancellationToken = default);
+
+	// Used by IOrganizationsDevicesExtensions.GetOrganizationDevicesAvailabilitiesAllAsync
+	[Get("/organizations/{organizationId}/devices/availabilities")]
+	internal Task<ApiResponse<List<OrganizationDeviceAvailability>>> GetDevicesAvailabilitiesApiResponseAsync(
+		string organizationId,
+		string? startingAfter = null,
+		string? endingBefore = null,
+		[AliasAs("networkIds[]")] List<string>? networkIds = null,
+		[AliasAs("serials[]")] List<string>? serials = null,
+		[AliasAs("statuses[]")] List<string>? statuses = null,
+		[AliasAs("productTypes[]")] List<string>? productTypes = null,
+		[AliasAs("tags[]")] List<string>? tags = null,
+		string? tagsFilterType = null,
+		CancellationToken cancellationToken = default);
+
 	/// <summary>
 	/// List the status of every Meraki device in the organization
 	/// </summary>
@@ -86,7 +126,9 @@ public interface IOrganizationsDevices
 		string startingAfter = null!,
 		string endingBefore = null!,
 		string configurationUpdatedAfter = null!,
-		[AliasAs("networksIds[]")] List<string>? networksIds = null,
+#pragma warning disable REFIT001 // Preserve the published named argument while sending the correct Meraki query key.
+		[AliasAs("networkIds[]")] List<string>? networksIds = null,
+#pragma warning restore REFIT001
 		[AliasAs("productTypes[]")] List<string>? productTypes = null,
 		[AliasAs("tags[]")] List<string>? tags = null,
 		string? tagsFilterType = null,
@@ -107,7 +149,7 @@ public interface IOrganizationsDevices
 		string? startingAfter = null,
 		string? endingBefore = null,
 		string? configurationUpdatedAfter = null,
-		[AliasAs("networksIds[]")] List<string>? networksIds = null,
+		[AliasAs("networkIds[]")] List<string>? networkIds = null,
 		[AliasAs("productTypes[]")] List<string>? productTypes = null,
 		[AliasAs("tags[]")] List<string>? tags = null,
 		string? tagsFilterType = null,

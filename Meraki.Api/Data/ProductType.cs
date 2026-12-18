@@ -49,5 +49,9 @@ public enum ProductType
 	SecureConnect,
 
 	[EnumMember(Value = "wirelessController")]
-	WirelessController
+	WirelessController,
+
+	/// <summary>Campus gateway appliance.</summary>
+	[EnumMember(Value = "campusGateway")]
+	CampusGateway
 }
